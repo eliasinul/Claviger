@@ -13,7 +13,7 @@
 | `registry.yaml` | the source of the guide: hosts, file names, data, projects | yes |
 | `claviger.py` | the script | yes |
 | `keys/` | the real key files and solver licences | **no** |
-| `vault.gpg` | encrypted copy of `keys/`, made by `lock` | yes, once made |
+| `vault.gpg` | encrypted copy of `keys/`, made by `lock` | **no**; keep it in your private storage |
 | `.devcontainer/` | the Codespaces setup | yes |
 | `pyproject.toml`, `uv.lock` | the packages and their exact versions | yes |
 | `hooks/` | the check that refuses commits containing a key | yes |

@@ -13,6 +13,12 @@ It is very lightweight, one script and one small package, and purpose-built to i
 environment variables and Codespaces. API keys are handled centrally and are not tied to any
 repo: every project, clone or fork can use the same vault.
 
+It holds keys for services such as CODERS (Canadian Open-source Database for Energy Research and
+Systems modelling), ERA5 weather data (ECMWF Reanalysis, version 5) and CLC (CORINE Land Cover).
+**These keys must never be pushed to git**; keep the encrypted `vault.gpg` in your own
+private storage.
+[See the full names and the rules](https://github.com/eliasinul/Claviger/wiki#services-and-their-full-names).
+
 ## Quick start
 
 You need `git`, `gpg` and [`uv`](https://docs.astral.sh/uv/) on Linux, macOS or WSL
@@ -22,9 +28,12 @@ You need `git`, `gpg` and [`uv`](https://docs.astral.sh/uv/) on Linux, macOS or 
 git clone https://github.com/eliasinul/Claviger.git
 cd Claviger
 git config core.hooksPath hooks      # refuse commits that contain a key
+cp /path/to/your/vault.gpg .         # plug in your vault
 ./claviger.py unlock                 # restore the keys; asks for the passphrase
 ./claviger.py status                 # see which keys are here
 ```
+
+No vault yet? [Save your first key](https://github.com/eliasinul/Claviger/wiki/Save-your-keys), then run `./claviger.py lock` to make one.
 
 Then use a key:
 
@@ -34,7 +43,8 @@ Then use a key:
 ./claviger.py run edh -- python my_script.py     # or to one program
 ```
 
-After changing a key, run `./claviger.py lock` and push `vault.gpg`.
+After changing a key, run `./claviger.py lock` and copy the new `vault.gpg` to your private
+storage. [How to keep and move your vault](https://github.com/eliasinul/Claviger/wiki/Back-up-and-restore).
 
 **Nothing to install?** [Use GitHub Codespaces](https://github.com/eliasinul/Claviger/wiki/Codespaces) to open your vault in the browser, or to
 [create your own `vault.gpg`](https://github.com/eliasinul/Claviger/wiki/Codespaces#create-your-own-vault) from your own keys.
@@ -45,3 +55,10 @@ Something wrong: [see the fixes](https://github.com/eliasinul/Claviger/wiki/Trou
 
 [Why I created it](https://github.com/eliasinul/Claviger/wiki#why-i-created-this-tool) · [Similar tools](https://github.com/eliasinul/Claviger/wiki/Similar-tools) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
 [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
+
+---
+
+**About Claviger.** A purpose-built tool for a small community of energy modellers and developers who
+work with the same set of tools. The aim is to make the modelling experience seamless. The developers
+are open to adding more features, and they declare no competing interests.
+[Suggest a feature](https://github.com/eliasinul/Claviger/issues)

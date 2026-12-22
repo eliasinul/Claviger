@@ -1,4 +1,5 @@
-# Plaintext keys never enter git. Only keys/README.md and the encrypted vault.gpg may.
+# Neither the keys nor the encrypted vault belong in this repo. Only keys/README.md may enter.
+vault.gpg
 keys/*
 !keys/README.md
 *.tar

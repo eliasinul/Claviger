@@ -7,8 +7,8 @@
 ## Why I created this tool
 
 I build energy system models, and each project needs data from several services. My API keys ended
-up scattered: the CODERS key alone sat in three projects, and others were in my home folder. Each
-new project or fork meant finding the right key, copying it again and remembering how to use it.
+up scattered: the key for CODERS (Canadian Open-source Database for Energy Research and Systems
+modelling) alone sat in three projects, and others were in my home folder. Each new project or fork meant finding the right key, copying it again and remembering how to use it.
 
 I wanted one place that holds my keys, tells me what each one is for, and works with any project
 without changing it. So I made Claviger.
@@ -29,7 +29,7 @@ Energy models take data from many services, and most of those services want a ke
 | Copies everywhere | One folder, `keys/`, holds them all. Projects link to it. |
 | "What was this key for?" | `guide` shows what each service gives, how to use it and, if known, where to get a key. |
 | Keys on GitHub | Git ignores `keys/`, and a check refuses commits to this repo that contain a key. `leaks` looks for keys in your other projects. |
-| New computer | `lock` encrypts all keys into one file, `vault.gpg`. `unlock` brings them back. |
+| New computer | `lock` encrypts all keys into one file, `vault.gpg`. Keep it in private storage; `unlock` brings the keys back. |
 
 ## Lightweight, and made for your tools
 
@@ -56,10 +56,43 @@ flowchart LR
     K -->|link| A["Any repo, clone or fork"]
     K -->|run| B[Programs]
     K -->|load| C[Python code]
-    K <-->|lock / unlock| V["vault.gpg<br>encrypted, on GitHub"]
+    K <-->|lock / unlock| V["vault.gpg<br>encrypted, in your private storage"]
 ```
 
 The files in `keys/` are plain text, private to your user account. Only `vault.gpg` is encrypted.
+
+## Services and their full names
+
+These services need a key:
+
+| Short name | Full name | What it gives |
+|---|---|---|
+| CODERS | Canadian Open-source Database for Energy Research and Systems modelling | power plants, substations and transmission lines in Canada |
+| ERA5 | ECMWF Reanalysis, version 5. ECMWF is the European Centre for Medium-Range Weather Forecasts | hourly weather data for wind and solar |
+| EDH | Earth Data Hub, part of Destination Earth | ERA5, with no request queue |
+| CDS | Copernicus Climate Data Store | ERA5, through a request queue |
+| CLC | CORINE Land Cover. CORINE is Coordination of Information on the Environment | land cover maps of Europe |
+| CLMS | Copernicus Land Monitoring Service | the service that supplies CLC |
+| EIA | United States Energy Information Administration | US energy statistics |
+
+Zotero, Google Drive, Gurobi, GitHub, rclone and SSH (Secure Shell) keys can be kept here too. The
+[guide to every service](../GUIDE.md) lists them all, with the open services that need no key.
+
+## What must never go to git
+
+**The keys for these services must never be pushed to git**, not even to a private repo. Anyone who
+can read the repo, now or later, could use them in your name.
+
+- Git ignores everything in `keys/` except its short note.
+- The pre-commit check refuses a commit to this repo that contains a key from your vault. Turn it on
+  once after each download: `git config core.hooksPath hooks`.
+- `vault.gpg`, the encrypted copy, is not kept in this repo either. Keep it in
+  [your own private storage](Back-up-and-restore.md#where-to-keep-vaultgpg).
+- In your other projects, `credentials/` must be in `.gitignore`. `link` stops if the key file is not
+  ignored.
+
+Take care with the data too. CODERS tables are covered by an agreement with the data owners, so do
+not push or share them. For other services, check the licence before you share what you download.
 
 ## Similar tools
 

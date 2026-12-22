@@ -12,4 +12,4 @@ git config core.hooksPath hooks
 chmod 700 keys
 
 echo
-.venv/bin/claviger list >/dev/null && echo "Claviger is ready. Next: claviger unlock"
+.venv/bin/claviger list >/dev/null && echo "Claviger is ready. Next: add your vault.gpg and run claviger unlock, or save your first key."

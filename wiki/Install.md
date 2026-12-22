@@ -81,7 +81,7 @@ GitHub. What to do next depends on your case:
 
 | Your case | Do this |
 |---|---|
-| You have a `vault.gpg` backup in the repo | `./claviger.py unlock`, then type the passphrase |
+| You have a `vault.gpg` | copy it into the `Claviger` folder, run `./claviger.py unlock` and type the passphrase |
 | Your keys are in sibling projects or in the home folder | `./claviger.py collect` |
 | You have no key files yet | go on to [Save your keys](Save-your-keys.md) |
 
@@ -89,6 +89,18 @@ GitHub. What to do next depends on your case:
 `CLAVIGER_WORK=/path/to/projects ./claviger.py collect`.
 
 All `./claviger.py` commands in this wiki are typed inside the `Claviger` folder.
+
+## 4. Optional: use `claviger` from any folder
+
+Install it as a package. Run this inside the `Claviger` folder:
+
+```bash
+uv tool install --editable .
+```
+
+You can then type `claviger` instead of `./claviger.py`, in any folder. Keep the `Claviger` folder,
+because your keys and vault stay in it, and keep `--editable`, because it does not work without it.
+If the command is not found, run `uv tool update-shell` and open a new terminal.
 
 ---
 

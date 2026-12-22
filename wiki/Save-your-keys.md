@@ -8,12 +8,15 @@ make them by hand as below.
 Each key is a plain text file in `keys/`. The file name and the format must match this table,
 because the script and the projects look for exactly these.
 
+**Never push these files to git.** Git ignores `keys/`, and the
+encrypted `vault.gpg` goes to your own private storage. See [What must never go to git](README.md#what-must-never-go-to-git).
+
 | Service | File in `keys/` | File type | What goes in it |
 |---|---|---|---|
-| CODERS | `coders_api.yaml` | YAML | user name and key, see below |
-| Earth Data Hub | `edh_api.yaml` | YAML | the token alone on one line |
-| Copernicus CDS | `cdsapirc` (no extension) | YAML | `url:` and `key:` lines |
-| Copernicus land cover (CLC) | `clc_api.json` | JSON | the file downloaded from the site, unchanged |
+| CODERS (Canadian Open-source Database for Energy Research and Systems modelling) | `coders_api.yaml` | YAML | user name and key, see below |
+| Earth Data Hub (EDH), for ERA5 weather data | `edh_api.yaml` | YAML | the token alone on one line |
+| Copernicus Climate Data Store (CDS), for ERA5 weather data | `cdsapirc` (no extension) | YAML | `url:` and `key:` lines |
+| CORINE Land Cover (CLC), from the Copernicus Land Monitoring Service | `clc_api.json` | JSON | the file downloaded from the site, unchanged |
 | Zotero | `zotero_api.yaml` | one text line | `username:key`, no space after the colon |
 | Google Drive links | `gdrive.yaml` | YAML | file name and link, both in quotes |
 | Gurobi | `gurobi.lic` | licence file | the file from Gurobi, unchanged |

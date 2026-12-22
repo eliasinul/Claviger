@@ -386,12 +386,12 @@ def cmd_lock(a):
         for p in files:
             tar.add(p, arcname=p.name)
     VAULT.write_bytes(gpg(["--symmetric", "--cipher-algo", "AES256", "--output", "-"], a.passphrase_file, buffer.getvalue(), new=True))
-    print(f"{len(files)} files encrypted to {VAULT.name}. This file can be committed.")
+    print(f"{len(files)} files encrypted to {VAULT.name}. Keep a copy in a private place.")
 
 
 def cmd_unlock(a):
     if not VAULT.is_file():
-        sys.exit("vault.gpg does not exist; run lock first.")
+        sys.exit(f"{VAULT} does not exist. Copy your vault.gpg there, or run lock to make one.")
     data = gpg(["--decrypt", str(VAULT)], a.passphrase_file)
     KEYS.mkdir(mode=0o700, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
