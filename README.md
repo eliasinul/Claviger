@@ -2,6 +2,8 @@
 
 <h1 align="center">Claviger</h1>
 
+<p align="center">Say it <strong>KLAV-ih-jer</strong> (/ˈklævɪdʒər/)</p>
+
 <p align="center"><em>Latin: key-bearer.</em> One place for my API keys and solver licences.</p>
 
 <p align="center"><a href="https://github.com/eliasinul/Claviger/wiki"><strong>Read the wiki</strong></a> · <a href="GUIDE.md">Guide to every service</a></p>

@@ -2,6 +2,8 @@
 
 <h1 align="center">Claviger wiki</h1>
 
+<p align="center">Say it <strong>KLAV-ih-jer</strong> (/ˈklævɪdʒər/)</p>
+
 <p align="center"><em>Latin: key-bearer.</em> One place for your API keys and solver licences.</p>
 
 > **🧩 You can add your own services.** Claviger comes with 34, and you can extend it with any data
