@@ -1,0 +1,22 @@
+[project]
+name = "claviger"
+version = "0.1.0"
+description = "One place for API keys and what each one is for"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.scripts]
+claviger = "claviger:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["claviger"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

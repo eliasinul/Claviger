@@ -1,4 +1,4 @@
-"""Run: uv run --with pytest --with pyyaml pytest. Uses dummy keys only."""
+"""Run: uv run pytest. Uses dummy keys only."""
 import sys
 from pathlib import Path
 

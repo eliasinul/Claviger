@@ -1,0 +1,22 @@
+{
+  "name": "Claviger",
+  "image": "mcr.microsoft.com/devcontainers/python:3-3.12-bookworm",
+  // Builds .venv once, when the Codespace is created.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "remoteEnv": {
+    // The venv is active in every terminal, so `claviger` and `python` just work.
+    "VIRTUAL_ENV": "${containerWorkspaceFolder}/.venv",
+    "PATH": "${containerWorkspaceFolder}/.venv/bin:/home/vscode/.local/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "redhat.vscode-yaml"],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.testing.pytestEnabled": true,
+        // Do not send open key files to AI completion.
+        "github.copilot.enable": { "*": true, "yaml": false, "json": false, "plaintext": false }
+      }
+    }
+  }
+}

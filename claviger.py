@@ -12,6 +12,7 @@ environment, and `load()` returns it to Python code.
 from __future__ import annotations
 
 import argparse
+import getpass
 import io
 import json
 import os
@@ -350,14 +351,29 @@ def cmd_guard(_):
         return 1
 
 
-def gpg(args: list[str], passphrase_file: str | None, data: bytes | None = None) -> bytes:
-    extra = ["--batch", "--pinentry-mode", "loopback", "--passphrase-file", passphrase_file] if passphrase_file else []
-    env = dict(os.environ)
-    if sys.stdin.isatty():
-        env.setdefault("GPG_TTY", os.ttyname(sys.stdin.fileno()))
-    done = subprocess.run(["gpg", "--quiet", "--no-symkey-cache", *extra, *args], input=data, stdout=subprocess.PIPE, env=env)
+def ask_passphrase(new: bool) -> str:
+    """Ask in the terminal; gpg's own prompt often fails in web terminals."""
+    if not sys.stdin.isatty():
+        sys.exit("No terminal to ask for the passphrase; use --passphrase-file.")
+    phrase = getpass.getpass("Passphrase: ")
+    if not phrase:
+        sys.exit("Empty passphrase; nothing was changed.")
+    if new and getpass.getpass("Repeat it: ") != phrase:
+        sys.exit("The two entries differ; nothing was changed.")
+    return phrase
+
+
+def gpg(args: list[str], passphrase_file: str | None, data: bytes | None = None, new: bool = False) -> bytes:
+    phrase = Path(passphrase_file).read_text().splitlines()[0] if passphrase_file else ask_passphrase(new)
+    # A pipe keeps the passphrase off the disk and out of the process list.
+    read_end, write_end = os.pipe()
+    os.write(write_end, phrase.encode() + b"\n")
+    os.close(write_end)
+    options = ["--batch", "--quiet", "--no-symkey-cache", "--pinentry-mode", "loopback", "--passphrase-fd", str(read_end)]
+    done = subprocess.run(["gpg", *options, *args], input=data, stdout=subprocess.PIPE, pass_fds=[read_end])
+    os.close(read_end)
     if done.returncode:
-        sys.exit("gpg failed; nothing was changed.")
+        sys.exit("gpg failed, usually a wrong passphrase; nothing was changed.")
     return done.stdout
 
 
@@ -369,7 +385,7 @@ def cmd_lock(a):
     with tarfile.open(fileobj=buffer, mode="w") as tar:
         for p in files:
             tar.add(p, arcname=p.name)
-    VAULT.write_bytes(gpg(["--symmetric", "--cipher-algo", "AES256", "--output", "-"], a.passphrase_file, buffer.getvalue()))
+    VAULT.write_bytes(gpg(["--symmetric", "--cipher-algo", "AES256", "--output", "-"], a.passphrase_file, buffer.getvalue(), new=True))
     print(f"{len(files)} files encrypted to {VAULT.name}. This file can be committed.")
 
 

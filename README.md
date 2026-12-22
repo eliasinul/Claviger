@@ -6,6 +6,8 @@ key opens, how to use it and what data I take from it.
 **Already set up?** Go to [`GUIDE.md`](GUIDE.md) for the services, or to
 [Everyday commands](#everyday-commands).
 
+**In a hurry?** Use [GitHub Codespaces](#quick-start-in-github-codespaces): nothing to install.
+
 **New here?** Follow the steps in order. You do not need to know Python.
 
 1. [Check your computer](#step-1-check-your-computer)
@@ -14,6 +16,32 @@ key opens, how to use it and what data I take from it.
 4. [Save your first key](#step-4-save-your-first-key)
 5. [Use a key](#step-5-use-a-key)
 6. [Back up your keys](#step-6-back-up-your-keys)
+
+## Quick start in GitHub Codespaces
+
+A Codespace is a ready computer in your browser. Everything is installed for you: Python 3.12,
+`uv`, `gpg` and a virtual environment in `.venv` that is already active.
+
+1. On the repo page choose **Code > Codespaces > Create codespace on main**.
+2. Wait until the terminal shows `Claviger is ready`. The first start takes a few minutes.
+3. Restore your keys. Nothing appears while you type the passphrase; that is normal.
+
+   ```bash
+   claviger unlock
+   claviger status
+   ```
+
+In a Codespace you can type `claviger` instead of `./claviger.py` in every command here, and
+Python code can use `from claviger import load` directly.
+
+- After `unlock`, the readable keys are on that GitHub computer. **Delete the Codespace** when you
+  finish, at <https://github.com/codespaces>. Closing the browser tab does not delete it.
+- Changed a key there? Run `claviger lock` and push `vault.gpg` first, or the change is lost.
+- `collect` finds nothing there, because your other projects are not in the Codespace.
+- The Gurobi licence does not work there: it is tied to your own computer.
+- Codespaces use your GitHub account's free hours, then cost money.
+
+You can now skip to [Step 4](#step-4-save-your-first-key).
 
 ## Words used here
 
@@ -267,7 +295,7 @@ The tool does not print key values, and it does not test whether a provider stil
 | `readable by others` | Run `chmod 600` on the file that is shown. |
 | `missing` | The file is not in `keys/`, or its name differs from the table in Step 4. |
 | a YAML error with `found character '\t'` | The file has a tab. Replace it with two spaces. |
-| `gpg failed; nothing was changed` | Usually a wrong passphrase. Try again. |
+| `gpg failed, usually a wrong passphrase` | Try again; check capital letters. |
 | `Stopped: git does not ignore ...` | Add `credentials/*` to that project's `.gitignore`, then link again. |
 | `Commit refused, these contain keys` | A key is in a file you are committing. Remove it from that file. |
 
@@ -288,8 +316,10 @@ Linked projects pick up the change. Projects with their own copy do not.
 | `claviger.py` | the script | yes |
 | `keys/` | the real key files and solver licences | **no** |
 | `vault.gpg` | encrypted copy of `keys/`, made by `lock` | yes, once made |
+| `.devcontainer/` | the Codespaces setup | yes |
+| `pyproject.toml`, `uv.lock` | the packages and their exact versions | yes |
 | `hooks/` | the check that refuses commits containing a key | yes |
-| `tests/` | tests with dummy keys: `uv run --with pytest --with pyyaml pytest` | yes |
+| `tests/` | tests with dummy keys: `uv run pytest` | yes |
 
 ## Add a service
 
