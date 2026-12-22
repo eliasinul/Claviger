@@ -1,0 +1,257 @@
+# What each service is, how to recognise it, and what it is used for. No secrets here.
+#
+#   file      name of the key file in keys/ (absent for open services)
+#   format    keymap    YAML with api_keys: {user: key} or a list
+#             bare      the token alone, or api_key: token
+#             userkey   one line "<username>:<key>"
+#             jsonkey   JSON service key with a private_key field
+#             cdsrc     ~/.cdsapirc style, url: and key:
+#             licence   solver licence of NAME=value lines with KEY and maybe EXPIRATION
+#             links     YAML of name: signed download link
+#   sources   where `collect` looks, relative to the work folder or from ~; the first that exists is copied
+#   deploy    where projects expect the file; used by `link`
+#   hosts     host names that identify the service (subdomains match too)
+#   filenames other file names that identify it
+#   env       environment variable that carries the key
+#   env_path  environment variable that carries the path of the key file
+
+services:
+  coders:
+    title: CODERS (Canadian Open-source Database for Energy Research and Systems modelling)
+    access: key
+    file: coders_api.yaml
+    format: keymap
+    sources:
+      - PyPSA_BC/credentials/coders_api.yaml
+      - RESource/credentials/coders_api.yaml
+      - BC_Combined_Modelling/data/downloaded_data/CODERS/coders_api.yaml
+    deploy: credentials/coders_api.yaml
+    hosts: [api.sesit.ca, auth.sesit.ca, sesit.dev, coders.cme-emh.ca, 206.12.95.102]
+    filenames: [coders_api.yaml]
+    how_sent: "query parameter ?key=<key>"
+    get_key: https://auth.sesit.ca/if/flow/api-user-signup/
+    docs: https://coders.cme-emh.ca/
+    data:
+      - generators, storage, existing hydro and generic generation costs (supply)
+      - substations and transmission lines, with voltage, length and seasonal ratings (network)
+    used_by:
+      RESource: grid nodes and lines for BC grid proximity; falls back to OpenStreetMap without a key
+      PyPSA_BC: base network and supply tables (config/coders.yaml, coders pull)
+      BC_Combined_Modelling, BC_Nexus, Fleet_Electrification: earlier configurations
+    notes:
+      - Use http(s)://api.sesit.ca; sesit.dev and 206.12.95.102 are marked deprecated in PyPSA_BC.
+      - Subject to an agreement with the data owners (RESource CAN config). Do not redistribute the tables.
+
+  edh:
+    title: Earth Data Hub (Destination Earth), ERA5 as Zarr
+    access: key
+    file: edh_api.yaml
+    format: bare
+    sources: [RESource/credentials/edh_api.yaml, PyPSA_BC/credentials/edh_api.yaml]
+    deploy: credentials/edh_api.yaml
+    hosts: [earthdatahub.destine.eu]
+    filenames: [edh_api.yaml]
+    env: EARTHDATAHUB_API_KEY
+    get_key: https://earthdatahub.destine.eu/account-settings
+    docs: https://earthdatahub.destine.eu/docs/data-access.html
+    data:
+      - ERA5 hourly single levels (reanalysis-era5-single-levels-v0.zarr) for atlite wind and solar cutouts
+    used_by:
+      RESource: "default weather source, weather.cutout.module: era5-edh"
+      PyPSA_BC: "cutout.module: [era5-edh] in config/params.yaml"
+    notes:
+      - No request queue, unlike CDS. Neither project falls back from one to the other.
+
+  cds:
+    title: Copernicus Climate Data Store (ERA5)
+    access: key
+    file: cdsapirc
+    format: cdsrc
+    sources: [~/.cdsapirc]
+    env_path: CDSAPI_RC
+    hosts: [cds.climate.copernicus.eu]
+    filenames: [.cdsapirc]
+    get_key: https://cds.climate.copernicus.eu/how-to-api
+    docs: https://cds.climate.copernicus.eu/how-to-api
+    data:
+      - ERA5 hourly fields for cutouts, through a request queue
+    used_by:
+      RESource: "optional weather source, weather.cutout.module: era5"
+      PyPSA_BC: "optional, cutout.module: [era5]"
+    notes:
+      - The ERA5 licence must be accepted in the CDS portal first.
+      - The cdsapi client reads ~/.cdsapirc, or the file named by CDSAPI_RC. The vault holds a copy.
+
+  clms:
+    title: Copernicus Land Monitoring Service (CORINE Land Cover)
+    access: key
+    file: clc_api.json
+    format: jsonkey
+    sources:
+      - VRE_studies_WB6/credentials/clc_api.json
+      - WB-OEMC/models/RESource/notebooks/CorineLandCover_CLC/my_saved_key.json
+    deploy: credentials/clc_api.json
+    hosts: [land.copernicus.eu, copernicus-fme.eea.europa.eu]
+    filenames: [clc_api.json, my_saved_key.json]
+    how_sent: private key signs a token request to land.copernicus.eu/@@oauth2-token
+    docs: https://land.copernicus.eu/
+    data:
+      - CORINE Land Cover raster, requested through the @datarequest_post endpoint
+    used_by:
+      VRE_studies_WB6: land cover for the Western Balkans land availability layers
+      WB-OEMC: CLC_playground.ipynb download notebook
+    notes:
+      - Finished downloads are served from copernicus-fme.eea.europa.eu links.
+
+  zotero:
+    title: Zotero web API
+    access: key
+    file: zotero_api.yaml
+    format: userkey
+    sources: [RESource/credentials/zotero_api.yaml, PyPSA_BC/credentials/zotero_api.yaml]
+    deploy: credentials/zotero_api.yaml
+    hosts: [api.zotero.org, zotero.org]
+    filenames: [zotero_api.yaml]
+    how_sent: Zotero-API-Key header
+    get_key: https://www.zotero.org/settings/keys
+    docs: https://www.zotero.org/support/dev/web_api/v3/start
+    data:
+      - personal reference library; collections under PhD_Thesis, exported to references.bib and references.json
+    used_by:
+      RESource: src/RESource/zotero_sync.py, config/zotero.yaml
+      PyPSA_BC: workflow/scripts/documentation/zotero_sync.py
+    notes:
+      - The sync writes to the library only with --apply.
+
+  gdrive:
+    title: Google Drive signed download links
+    access: key
+    file: gdrive.yaml
+    format: links
+    sources: [RESource/credentials/gdrive.yaml]
+    deploy: credentials/gdrive.yaml
+    hosts: [drive.google.com, drive.usercontent.google.com]
+    filenames: [gdrive.yaml]
+    docs: https://drive.google.com/
+    data:
+      - prepared weather cutout BC_2024.nc
+    used_by:
+      RESource: file kept in credentials/; no code reads it at present
+    notes:
+      - A signed link may expire. Copy a fresh one from Drive if the download fails.
+
+  eia:
+    title: US Energy Information Administration open data
+    access: key
+    hosts: [api.eia.gov]
+    get_key: https://www.eia.gov/opendata/register.php
+    docs: https://www.eia.gov/opendata/documentation.php
+    data: [US energy statistics]
+    used_by:
+      pypsa-gsa (cloned from DeltaE): workflow/scripts/eia.py
+    notes:
+      - No key of yours was found in the work folder.
+
+  gurobi:
+    title: Gurobi solver licence
+    access: key
+    file: gurobi.lic
+    format: licence
+    sources: [~/gurobi.lic]
+    env_path: GRB_LICENSE_FILE
+    hosts: [gurobi.com]
+    filenames: [gurobi.lic]
+    get_key: https://portal.gurobi.com/
+    docs: https://www.gurobi.com/
+    data: [solver licence, not a data source]
+    used_by:
+      PyPSA_BC, BC_Nexus, BC_Combined_Modelling, WB-OEMC, Fleet_Electrification: optimisation models
+    notes:
+      - Tied to one computer and user (HOSTNAME, HOSTID, USERNAME). Another computer needs its own licence.
+      - Gurobi reads ~/gurobi.lic, or the file named by GRB_LICENSE_FILE. The vault holds a copy.
+      - The 90-byte gurobi.lic files inside Python environments are the restricted licence shipped with the package.
+
+  # --- open services: no key needed ---------------------------------------------
+  gwa:
+    title: Global Wind Atlas
+    access: open
+    hosts: [globalwindatlas.info, gwa.cdn.nazkamapps.com]
+    docs: https://globalwindatlas.info/
+    data: [wind speed at 100 m, capacity factor by IEC class, extreme-load class rasters]
+    used_by: {RESource: wind resource correction and turbine class, PyPSA_BC: wind speed raster}
+  atb:
+    title: NREL Annual Technology Baseline
+    access: open
+    hosts: [oedi-data-lake.s3.amazonaws.com, atb.nrel.gov, data.openei.org]
+    docs: https://atb.nrel.gov/
+    data: [wind and solar capital and operating costs, 2024 edition]
+    used_by: {RESource: screening cost of energy}
+  oep:
+    title: Open Energy Platform
+    access: open
+    hosts: [openenergy-platform.org]
+    docs: https://openenergy-platform.org/
+    data: [wind turbine library, including power curves]
+    used_by: {RESource: turbine selection}
+  gaez:
+    title: FAO Global Agro-Ecological Zones
+    access: open
+    hosts: [data.gaezdev.aws.fao.org, s3.eu-west-1.amazonaws.com]
+    docs: https://gaez.fao.org/
+    data: [land resource rasters, terrain slope, exclusion areas]
+    used_by: {RESource: land availability}
+  worldpop:
+    title: WorldPop
+    access: open
+    hosts: [worldpop.org]
+    docs: https://www.worldpop.org/
+    data: [population density and count at 1 km]
+    used_by: {RESource: population layers}
+  eccc:
+    title: Environment and Climate Change Canada
+    access: open
+    hosts: [data-donnees.az.ec.gc.ca, catalogue.ec.gc.ca, api.weather.gc.ca]
+    docs: https://api.weather.gc.ca/
+    data: [Canadian Protected and Conserved Areas Database, daily hydrometric observations]
+    used_by: {RESource: conservation exclusions, PyPSA_BC: hydro cascade checks}
+  dem:
+    title: Copernicus DEM (public S3 buckets)
+    access: open
+    hosts: [copernicus-dem-30m.s3.amazonaws.com, copernicus-dem-90m.s3.amazonaws.com]
+    docs: https://registry.opendata.aws/copernicus-dem/
+    data: [elevation at 30 m and 90 m]
+  osm:
+    title: OpenStreetMap Overpass
+    access: open
+    hosts: [overpass-api.de, overpass.kumi.systems, openstreetmap.org]
+    docs: https://wiki.openstreetmap.org/wiki/Overpass_API
+    data: [power lines, substations and other map features]
+    used_by: {RESource: grid fallback when CODERS is not available}
+  bcgov:
+    title: BC Government and Agricultural Land Commission
+    access: open
+    hosts: [gov.bc.ca]
+    docs: https://www.alc.gov.bc.ca/alr-maps/
+    data: [Agricultural Land Reserve, community energy and emissions inventory]
+    used_by: {RESource: ALR exclusion and community energy data}
+  bchydro:
+    title: BC Hydro published documents
+    access: open
+    hosts: [bchydro.com]
+    docs: https://www.bchydro.com/
+    data: [balancing authority load, transmission system map]
+    used_by: {PyPSA_BC: hourly load}
+  nrcan:
+    title: Natural Resources Canada
+    access: open
+    hosts: [cartes.canada.ca, datacube-prod-data-public.s3.ca-central-1.amazonaws.com]
+    docs: https://open.canada.ca/
+    data: [Canadian wind turbine database, 2020 land cover]
+    used_by: {RESource: land cover, PyPSA_BC: existing wind farms}
+  hydrosheds:
+    title: HydroSHEDS
+    access: open
+    hosts: [hydrosheds.org]
+    docs: https://www.hydrosheds.org/
+    data: [HydroBASINS drainage basins]
+    used_by: {PyPSA_BC: hydro inflow basins}

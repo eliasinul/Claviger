@@ -1,0 +1,7 @@
+# Plaintext keys never enter git. Only keys/README.md and the encrypted vault.gpg may.
+keys/*
+!keys/README.md
+*.tar
+.venv/
+__pycache__/
+.pytest_cache/
