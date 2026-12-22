@@ -50,20 +50,6 @@ services:
       - Use http(s)://api.sesit.ca; sesit.dev and 206.12.95.102 are marked deprecated in PyPSA_BC.
       - Subject to an agreement with the data owners (RESource CAN config). Do not redistribute the tables.
 
-  coders_yose:
-    title: CODERS key of Yose (another person)
-    access: key
-    file: coders_api_shared.yaml
-    format: people
-    sources: [BC_Combined_Modelling/models/RESource/data/downloaded_data/CODERS/coders_api.yaml]
-    docs: https://coders.cme-emh.ca/
-    use:
-      - 'Do not use it for your own work; use the coders entry. Ask Yose before any use.'
-    data: [same CODERS tables as the coders entry]
-    used_by: {BC_Combined_Modelling: old RESource copy in models/RESource}
-    notes:
-      - The file also holds your own CODERS key, the same as in the coders entry.
-
   edh:
     title: Earth Data Hub (Destination Earth), ERA5 as Zarr
     access: key

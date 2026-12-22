@@ -5,7 +5,6 @@ Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this o
 | Service | Key | Data |
 |---|---|---|
 | [coders](#coders) | `keys/coders_api.yaml` | generators, storage, existing hydro and generic generation costs (supply); substations and transmission lines, with voltage, length and seasonal ratings (network) |
-| [coders_yose](#coders_yose) | `keys/coders_api_shared.yaml` | same CODERS tables as the coders entry |
 | [edh](#edh) | `keys/edh_api.yaml` | ERA5 hourly single levels (reanalysis-era5-single-levels-v0.zarr) for atlite wind and solar cutouts |
 | [cds](#cds) | `keys/cdsapirc` | ERA5 hourly fields for cutouts, through a request queue |
 | [clms](#clms) | `keys/clc_api.json` | CORINE Land Cover raster, requested through the @datarequest_post endpoint |
@@ -69,26 +68,6 @@ Key is sent as: query parameter ?key=`<key>`
 
 - Use http(s)://api.sesit.ca; sesit.dev and 206.12.95.102 are marked deprecated in PyPSA_BC.
 - Subject to an agreement with the data owners (RESource CAN config). Do not redistribute the tables.
-
-## coders_yose
-
-CODERS key of Yose (another person). Documentation: <https://coders.cme-emh.ca/>
-
-**How to use**
-
-- Do not use it for your own work; use the coders entry. Ask Yose before any use.
-
-**Data used**
-
-- same CODERS tables as the coders entry
-
-**Used by**
-
-- BC_Combined_Modelling: old RESource copy in models/RESource
-
-**Notes**
-
-- The file also holds your own CODERS key, the same as in the coders entry.
 
 ## edh
 

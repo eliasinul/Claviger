@@ -4,7 +4,7 @@
 
 <p align="center"><em>Latin: key-bearer.</em> One place for your API keys and solver licences.</p>
 
-> **🧩 You can add your own services.** Claviger comes with 35, and you can extend it with any data
+> **🧩 You can add your own services.** Claviger comes with 34, and you can extend it with any data
 > source or API you use. Add a few lines to `registry.yaml`; no code is needed.
 > [See how to add your own](Add-a-service.md).
 

@@ -21,7 +21,7 @@ private storage.
 [See the full names and the rules](https://github.com/eliasinul/Claviger/wiki#services-and-their-full-names).
 
 > [!TIP]
-> **You can add your own services.** Claviger comes with 35, and you can extend it with any data source
+> **You can add your own services.** Claviger comes with 34, and you can extend it with any data source
 > or API you use. Add a few lines to `registry.yaml`; no code is needed.
 > [See how to add your own](https://github.com/eliasinul/Claviger/wiki/Add-a-service).
 
