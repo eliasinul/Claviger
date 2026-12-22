@@ -157,7 +157,7 @@ def git(folder: Path, *args: str) -> subprocess.CompletedProcess:
 # --- commands --------------------------------------------------------------------
 def cmd_list(_):
     for name, svc in registry().items():
-        print(f"{name:<11}{svc['access']:<6}{svc['title']}")
+        print(f"{name:<13}{svc['access']:<6}{svc['title']}")
 
 
 def cmd_status(_):
@@ -265,21 +265,21 @@ def cmd_collect(a):
         found = [p for p in (WORK / Path(s).expanduser() for s in svc["sources"]) if p.is_file()]
         target = KEYS / svc["file"]
         if not found:
-            print(f"{name:<9}no source file found")
+            print(f"{name:<13}no source file found")
             continue
         data = found[0].read_bytes()
         if target.exists() and target.read_bytes() != data and not a.force:
-            print(f"{name:<9}kept: vault copy differs from {found[0]} (--force replaces it)")
+            print(f"{name:<13}kept: vault copy differs from {found[0]} (--force replaces it)")
         else:
             fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
             with os.fdopen(fd, "wb") as out:
                 out.write(data)
             target.chmod(0o600)
-            print(f"{name:<9}copied from {found[0]}")
+            print(f"{name:<13}copied from {found[0]}")
         ours = set(secrets_in(target, svc["format"]))
         for other in found[1:]:
             same = set(secrets_in(other, svc["format"])) <= ours
-            print(f"{'':<9}{'same key in' if same else 'DIFFERENT key in'} {other}")
+            print(f"{'':<13}{'same key in' if same else 'DIFFERENT key in'} {other}")
 
 
 def cmd_link(a):
@@ -331,7 +331,7 @@ def cmd_leaks(a):
                 tracked = bool(git(path.parent, "ls-files", "--", path.name).stdout.strip())
                 if tracked or a.all:
                     count += tracked
-                    print(f"{name:<9}{'TRACKED ' if tracked else 'ignored '} {path}")
+                    print(f"{name:<13}{'TRACKED ' if tracked else 'ignored '} {path}")
     print(f"{count} tracked file(s) contain a key. Git history is not searched.")
     return 1 if count else 0
 

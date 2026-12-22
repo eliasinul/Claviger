@@ -1,38 +1,118 @@
 # Claviger
 
-*Latin: key-bearer.* One place for my API keys, with a guide to which service each key
-opens and what data I take from it.
+*Latin: key-bearer.* One place for my API keys and solver licences, with a guide to what each
+key opens, how to use it and what data I take from it.
 
-| Path | Content | In git |
+**Already set up?** Go to [`GUIDE.md`](GUIDE.md) for the services, or to
+[Everyday commands](#everyday-commands).
+
+**New here?** Follow the steps in order. You do not need to know Python.
+
+1. [Check your computer](#step-1-check-your-computer)
+2. [Install the tools](#step-2-install-the-tools)
+3. [Download Claviger](#step-3-download-claviger)
+4. [Save your first key](#step-4-save-your-first-key)
+5. [Use a key](#step-5-use-a-key)
+6. [Back up your keys](#step-6-back-up-your-keys)
+
+## Words used here
+
+| Word | Meaning |
+|---|---|
+| API key, token | a password that lets a program download data in your name |
+| terminal | the window where you type commands |
+| repository, repo | a project folder whose history is kept by `git` |
+| vault | the `keys/` folder; `vault.gpg` is its encrypted copy |
+| environment variable | a named value that a program receives when it starts |
+
+## Step 1. Check your computer
+
+| System | Works? | What to do |
 |---|---|---|
-| `keys/` | the real key files and solver licences, one per service | no |
-| [`GUIDE.md`](GUIDE.md) | **start here:** every service, its key, how to use it, what data it gives | yes |
-| `registry.yaml` | each service: hosts, file names, data used, projects | yes |
-| `claviger.py` | the command-line tool and Python loader | yes |
-| `vault.gpg` | encrypted copy of `keys/`, made by `lock` | yes, once made |
+| Linux | yes; tested on Ubuntu 20.04 | open the Terminal app |
+| macOS | expected to work, not tested | open the Terminal app |
+| Windows 10 or 11 | only inside WSL (Linux for Windows), not tested | see below |
 
-## Use
+On Windows, open PowerShell as administrator, run `wsl --install`, restart the computer and
+open the **Ubuntu** app. Type every command below in that Ubuntu window, not in PowerShell.
+Keep the project in the Ubuntu home folder, not under `/mnt/c`, where `chmod` may have no effect.
 
-Needs `uv`, and `gpg` for `lock` and `unlock`.
+## Step 2. Install the tools
+
+| Tool | Version | Needed for |
+|---|---|---|
+| `git` | 2.9 or newer | downloading the project and keeping its history |
+| `uv` | any recent version; tested with 0.12.1 | getting Python and the package, and running the script |
+| `gpg` | 2.2.7 or newer | the encrypted backup |
+| Python | 3.10 or newer | **do not install it yourself**; `uv` downloads it if it is missing |
+| PyYAML | 6 or newer | **do not install it yourself**; `uv` does it on the first run |
+
+You do not need conda, pip or a virtual environment. `uv` keeps a private environment for this
+script, so your other projects are not affected. If a conda environment is active, you can leave
+it active.
+
+**Ubuntu, Debian or WSL**
 
 ```bash
-./claviger.py status                      # which keys are present and private
-./claviger.py guide coders                # data used, projects, where to get a key
-./claviger.py identify https://api.sesit.ca/tables
-./claviger.py scan ../PyPSA_BC            # services a project uses, and unknown APIs
-./claviger.py collect                     # copy key files from the sibling projects and home
-./claviger.py book                        # rewrite GUIDE.md from registry.yaml
-./claviger.py link edh ../PyPSA_BC        # symlink the project's key file to the vault
-./claviger.py run edh -- python job.py    # pass the key as an environment variable
-./claviger.py run gurobi -- python solve.py  # use the vault's solver licence
-./claviger.py leaks ..                    # tracked files that contain one of these keys
+sudo apt update
+sudo apt install -y git gnupg curl nano
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-From Python, with this folder on the path: `from claviger import load; key = load("edh")`.
+**macOS**, with [Homebrew](https://brew.sh) installed
 
-The tool does not print key values. It also does not test whether a key still works.
+```bash
+brew install git gnupg uv
+```
 
-## Save a key
+Close the terminal, open a new one, and check. Each line should print a version number:
+
+```bash
+git --version
+gpg --version
+uv --version
+```
+
+If you have no administrator rights, ask your IT support for `git` and `gpg`. The `uv` line
+does not need them.
+
+## Step 3. Download Claviger
+
+The repo is private, so GitHub asks who you are. For the password it wants a **token**, not your
+GitHub password. Create one at <https://github.com/settings/tokens> with access to this repo.
+
+```bash
+mkdir -p ~/work
+cd ~/work
+git clone https://github.com/eliasinul/Claviger.git
+cd Claviger
+git config core.hooksPath hooks
+```
+
+The last line turns on the check that refuses any commit containing a key. Run it once after
+every download.
+
+Now start the script for the first time. It needs the internet, and may download Python:
+
+```bash
+./claviger.py status
+```
+
+You should see a list of services. `missing` is normal on a new computer: the keys are not on
+GitHub. What to do next depends on your case:
+
+| Your case | Do this |
+|---|---|
+| You have a `vault.gpg` backup in the repo | `./claviger.py unlock`, then type the passphrase |
+| Your keys are in sibling projects or in the home folder | `./claviger.py collect` |
+| You have no key files yet | go on to Step 4 |
+
+`collect` looks in the folder that contains `Claviger`. If the projects are somewhere else, use
+`CLAVIGER_WORK=/path/to/projects ./claviger.py collect`.
+
+All commands below are typed inside the `Claviger` folder.
+
+## Step 4. Save your first key
 
 Each key is a plain text file in `keys/`. The file name and the format must match this table,
 because the script and the projects look for exactly these.
@@ -84,13 +164,14 @@ your_username:your_zotero_key
 "BC_2024.nc": "https://drive.usercontent.google.com/download?id=your_file_id"
 ```
 
-### Steps
+### How to save it
 
-1. Open the file, for example `nano keys/coders_api.yaml`, paste the key and save.
+1. Open the file in a text editor, not in Word. In the terminal: `nano keys/coders_api.yaml`.
+   Paste the text, then press Ctrl+O and Enter to save, and Ctrl+X to close.
 2. Make it private: `chmod 600 keys/coders_api.yaml`.
 3. Check it: `./claviger.py status` should say `ok`. This checks that the file exists and is
    private, not that the provider accepts the key.
-4. Update the encrypted backup: `./claviger.py lock`.
+4. Update the encrypted backup, see [Step 6](#step-6-back-up-your-keys).
 
 In RESource, PyPSA_BC and VRE_studies_WB6 the files in `credentials/` are links to `keys/`.
 Editing either one changes the same file. For CDS, Gurobi, GitHub, rclone and SSH the programs
@@ -99,25 +180,120 @@ read the original in the home folder, so change that one and then run
 
 Never put a real key in this README, in `registry.yaml` or in `GUIDE.md`: they go to GitHub.
 
+## Step 5. Use a key
+
+First read what the service gives and how it is used:
+
+```bash
+./claviger.py guide edh
+```
+
+Then choose one of three ways.
+
+**A. A project that reads `credentials/`** (RESource, PyPSA_BC). Link it once, then run the
+project as usual:
+
+```bash
+./claviger.py link edh ../PyPSA_BC
+```
+
+If the project already has its own file, add `--replace`. The old file moves to `keys/replaced/`.
+
+**B. Any program that takes the key from an environment variable.** This works for `edh`, `cds`,
+`gurobi` and `rclone`:
+
+```bash
+./claviger.py run edh -- python my_script.py
+```
+
+**C. Your own Python code**
+
+```python
+import sys
+sys.path.insert(0, "/path/to/Claviger")   # the folder you downloaded
+from claviger import load
+
+key = load("coders")                      # do not print it
+```
+
+Your own environment needs PyYAML for this: `uv add pyyaml`, `pip install pyyaml` or
+`conda install pyyaml`, whichever that project uses.
+
+## Step 6. Back up your keys
+
+The keys are only on your computer until you do this:
+
+```bash
+./claviger.py lock
+git add vault.gpg
+git commit -m "Update vault"
+git push
+```
+
+`lock` asks for a passphrase. Choose a long one and keep it in a password manager: without it the
+backup cannot be opened, by anyone. If `git commit` asks who you are, run
+`git config user.name "Your Name"` and `git config user.email "you@example.com"`, then repeat it.
+
+On another computer, do Steps 1 to 3 and run `./claviger.py unlock`. The Gurobi licence is tied to
+one computer, so get a new one there.
+
+## Everyday commands
+
+```bash
+./claviger.py list                        # every known service
+./claviger.py status                      # which keys are present and private
+./claviger.py guide coders                # data, use, projects, where to get a key
+./claviger.py identify https://api.sesit.ca/tables    # which service is this?
+./claviger.py scan ../PyPSA_BC            # services a project uses, and unknown APIs
+./claviger.py collect                     # copy key files from sibling projects and home
+./claviger.py link edh ../PyPSA_BC        # link a project's key file to the vault
+./claviger.py run gurobi -- python solve.py           # run a program with the vault's licence
+./claviger.py leaks ..                    # tracked files that contain one of these keys
+./claviger.py lock                        # encrypt keys/ to vault.gpg
+./claviger.py unlock                      # restore keys/ from vault.gpg
+./claviger.py book                        # rewrite GUIDE.md from registry.yaml
+```
+
+The tool does not print key values, and it does not test whether a provider still accepts a key.
+
+## If something goes wrong
+
+| Message | Meaning and fix |
+|---|---|
+| `uv: No such file or directory` | `uv` is not installed or the terminal is old. Open a new terminal, or repeat Step 2. |
+| `Permission denied` on `./claviger.py` | Run `chmod +x claviger.py`, or use `uv run --script claviger.py status`. |
+| `No such file or directory: ./claviger.py` | You are in another folder. Run `cd ~/work/Claviger`. |
+| `Authentication failed` from GitHub | You typed the GitHub password. Use a token, see Step 3. |
+| `readable by others` | Run `chmod 600` on the file that is shown. |
+| `missing` | The file is not in `keys/`, or its name differs from the table in Step 4. |
+| a YAML error with `found character '\t'` | The file has a tab. Replace it with two spaces. |
+| `gpg failed; nothing was changed` | Usually a wrong passphrase. Try again. |
+| `Stopped: git does not ignore ...` | Add `credentials/*` to that project's `.gitignore`, then link again. |
+| `Commit refused, these contain keys` | A key is in a file you are committing. Remove it from that file. |
+
+## Replace a key
+
+1. Create the new key at the provider. `./claviger.py guide <service>` shows the address if known.
+2. Revoke the old key there.
+3. Save the new one as in Step 4, then run `./claviger.py lock` again.
+
+Linked projects pick up the change. Projects with their own copy do not.
+
+## What is in this folder
+
+| Path | Content | On GitHub |
+|---|---|---|
+| [`GUIDE.md`](GUIDE.md) | every service, its key, how to use it, what data it gives | yes |
+| `registry.yaml` | the source of the guide: hosts, file names, data, projects | yes |
+| `claviger.py` | the script | yes |
+| `keys/` | the real key files and solver licences | **no** |
+| `vault.gpg` | encrypted copy of `keys/`, made by `lock` | yes, once made |
+| `hooks/` | the check that refuses commits containing a key | yes |
+| `tests/` | tests with dummy keys: `uv run --with pytest --with pyyaml pytest` | yes |
+
 ## Add a service
 
 1. Put the key file in `keys/` and run `chmod 600` on it. For a new service, the token alone
    on one line in `<service>_api.yaml` is the simplest format (`format: bare`).
 2. Add an entry to `registry.yaml`; the fields are explained at the top of that file.
 3. Run `./claviger.py status`, then `./claviger.py book` to update `GUIDE.md`.
-
-## Back up or move to another computer
-
-```bash
-./claviger.py lock      # asks for a passphrase, writes vault.gpg
-git add vault.gpg && git commit -m "Update vault"
-```
-
-On the other computer, clone and run `./claviger.py unlock`. Without the passphrase the
-vault cannot be recovered. After each clone run `git config core.hooksPath hooks`, which
-turns on the check that refuses commits containing a key.
-
-## Replace a key
-
-Create the new key at the provider, revoke the old one, edit the file in `keys/`, then run
-`lock` again. Linked projects pick up the change; projects with their own copy do not.
