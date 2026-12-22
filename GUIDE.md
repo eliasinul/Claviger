@@ -33,6 +33,12 @@ Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this o
 | [eurostat](#eurostat) | none needed | household energy use; nrg_d_hhq |
 | [zenodo](#zenodo) | none needed | archived datasets retrieved by the pypsa-eur workflow |
 | [openalex](#openalex) | none needed | literature search records |
+| [gadm](#gadm) | none needed | country, province and district boundaries |
+| [gsa](#gsa) | none needed | solar resource and photovoltaic output maps by country |
+| [wdpa](#wdpa) | none needed | protected area boundaries and IUCN categories |
+| [worldcover](#worldcover) | none needed | global land cover at 10 m, 2021 edition |
+| [hydat](#hydat) | none needed | historical river flow and water level at Canadian stations, as one SQLite file |
+| [statcan](#statcan) | none needed | monthly electricity generation (table 25-10-0015); population by province (table 17-10-0009) |
 
 ## coders
 
@@ -525,3 +531,95 @@ OpenAlex. Documentation: <https://docs.openalex.org/>
 **Used by**
 
 - VRE_studies_BGD: literature check
+
+## gadm
+
+GADM (Database of Global Administrative Areas). Documentation: <https://gadm.org/data.html>
+
+**Data used**
+
+- country, province and district boundaries
+
+**Used by**
+
+- RESource: region boundaries
+- PyPSA_BC: administrative boundaries
+
+**Notes**
+
+- Non-commercial use only. No redistribution without permission, see https://gadm.org/license.html
+
+## gsa
+
+Global Solar Atlas. Documentation: <https://globalsolaratlas.info/support/methodology>
+
+**Data used**
+
+- solar resource and photovoltaic output maps by country
+
+**Used by**
+
+- RESource: manual cross-check of solar capacity factor maps; not read by the workflow yet
+
+## wdpa
+
+World Database on Protected Areas (WDPA), Protected Planet. Documentation: <https://www.protectedplanet.net/>
+
+**Data used**
+
+- protected area boundaries and IUCN categories
+
+**Used by**
+
+- RESource: conservation exclusions outside Canada
+- VRE_studies_WB6: conservation exclusions
+
+**Notes**
+
+- No commercial use without written permission, see https://www.protectedplanet.net/en/legal
+
+## worldcover
+
+ESA WorldCover (European Space Agency). Documentation: <https://esa-worldcover.org/>
+
+**Data used**
+
+- global land cover at 10 m, 2021 edition
+
+**Used by**
+
+- VRE_studies_BGD: land availability and cropland scenarios
+- RESource: terrain type for grid routing
+
+**Notes**
+
+- Tiles are downloaded by hand for VRE_studies_BGD.
+
+## hydat
+
+HYDAT, National Water Data Archive (Water Survey of Canada). Documentation: <https://wateroffice.ec.gc.ca/>
+
+**Data used**
+
+- historical river flow and water level at Canadian stations, as one SQLite file
+
+**Used by**
+
+- PyPSA_BC: river flow checks in the hydro cascade studies
+
+**Notes**
+
+- The download file name contains its release date, so an old link can stop working.
+
+## statcan
+
+Statistics Canada. Documentation: <https://www150.statcan.gc.ca/n1/en/type/data>
+
+**Data used**
+
+- monthly electricity generation (table 25-10-0015)
+- population by province (table 17-10-0009)
+
+**Used by**
+
+- PyPSA_BC: generation and wind energy calibration

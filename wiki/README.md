@@ -16,7 +16,7 @@ own rules and address to remember.
 | Topic | Data sources |
 |---|---|
 | Weather | 🔑 ERA5 (ECMWF Reanalysis, version 5), from the Earth Data Hub or the Copernicus Climate Data Store |
-| Wind and solar resource | Global Wind Atlas, Global Solar Atlas |
+| Wind and solar resource | Global Wind Atlas, Global Solar Atlas (to check results) |
 | Power system | 🔑 CODERS, OpenStreetMap (OSM), BC Hydro, Canadian Wind Turbine Database |
 | Land cover and farmland | 🔑 CLC (CORINE Land Cover), ESA WorldCover (European Space Agency), FAO GAEZ (Food and Agriculture Organization, Global Agro-Ecological Zones), BC Agricultural Land Reserve (ALR) |
 | Protected areas | World Database on Protected Areas (WDPA), Canadian Protected and Conserved Areas Database (CPCAD) |
@@ -152,7 +152,7 @@ Do not use `pip install claviger`: that is [a different tool with the same name]
 
 - [Commands](Commands.md)
 - [If something goes wrong](Troubleshooting.md)
-- [Add a service](Add-a-service.md)
+- [Add your own data sources](Add-a-service.md)
 - [Guide to every service](../GUIDE.md): its key, how to use it and what data it gives
 
 ## Words used here

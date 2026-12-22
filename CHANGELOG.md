@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - The vault: `collect`, `status`, `link`, `run`, `lock`, `unlock` and `load()` for Python.
 - The service registry and its guide: `list`, `guide`, `identify`, `scan` and `book`.
+- Six more open data services: GADM, Global Solar Atlas, WDPA, ESA WorldCover, HYDAT and Statistics Canada.
 - Leak checks: `leaks`, and a pre-commit check that refuses commits containing a key.
 - A Codespaces setup, a wiki and a logo.
 - `vault.gpg` is no longer kept in the repo; each user keeps their own copy in private storage.

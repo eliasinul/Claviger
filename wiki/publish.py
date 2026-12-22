@@ -26,7 +26,7 @@ SIDEBAR = """**[Claviger](Home)**
 - [GitHub Codespaces](Codespaces)
 - [Commands](Commands)
 - [If something goes wrong](Troubleshooting)
-- [Add a service](Add-a-service)
+- [Add your own data sources](Add-a-service)
 - [Similar tools](Similar-tools)
 - [Guide to every service]({repo}/blob/main/GUIDE.md)
 """

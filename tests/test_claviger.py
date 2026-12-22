@@ -58,6 +58,7 @@ def test_lock_round_trip(tmp_path, monkeypatch):
 def test_every_service_is_documented():
     for name, svc in c.registry().items():
         assert svc["title"] and svc["docs"] and svc["data"], name
+        assert all(isinstance(row, str) for row in svc["data"]), f"{name}: quote numbers in data"
         if svc["access"] == "key":
             assert svc["use"], name
 
@@ -76,3 +77,15 @@ def test_wiki_examples_are_readable(tmp_path, name, expected):
     f = tmp_path / svc["file"]
     f.write_text(example)
     assert c.secrets_in(f, svc["format"]) == [expected]
+
+
+def test_wiki_registry_examples_work(tmp_path, monkeypatch):
+    page = (c.ROOT / "wiki/Add-a-service.md").read_text()
+    examples = [part.split("```", 1)[0] for part in page.split("```yaml\n")[1:]]
+    services = c.yaml.safe_load("services:\n" + "".join(examples))["services"]
+    monkeypatch.setattr(c, "registry", lambda: services)
+    monkeypatch.setattr(c, "KEYS", tmp_path)
+    (tmp_path / services["myapi"]["file"]).write_text("dummy_key\n")
+    assert c.identify("https://data.example.org/file") == "mydata"
+    assert c.identify("https://api.example.com/v1") == "myapi"
+    assert c.load("myapi") == "dummy_key"

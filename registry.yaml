@@ -382,3 +382,53 @@ services:
     docs: https://docs.openalex.org/
     data: [literature search records]
     used_by: {VRE_studies_BGD: literature check}
+  gadm:
+    title: GADM (Database of Global Administrative Areas)
+    access: open
+    hosts: [gadm.org, geodata.ucdavis.edu]
+    docs: https://gadm.org/data.html
+    data: ['country, province and district boundaries']
+    used_by: {RESource: region boundaries, PyPSA_BC: administrative boundaries}
+    notes:
+      - Non-commercial use only. No redistribution without permission, see https://gadm.org/license.html
+  gsa:
+    title: Global Solar Atlas
+    access: open
+    hosts: [globalsolaratlas.info]
+    docs: https://globalsolaratlas.info/support/methodology
+    data: [solar resource and photovoltaic output maps by country]
+    used_by: {RESource: manual cross-check of solar capacity factor maps; not read by the workflow yet}
+  wdpa:
+    title: World Database on Protected Areas (WDPA), Protected Planet
+    access: open
+    hosts: [protectedplanet.net]
+    docs: https://www.protectedplanet.net/
+    data: [protected area boundaries and IUCN categories]
+    used_by: {RESource: conservation exclusions outside Canada, VRE_studies_WB6: conservation exclusions}
+    notes:
+      - No commercial use without written permission, see https://www.protectedplanet.net/en/legal
+  worldcover:
+    title: ESA WorldCover (European Space Agency)
+    access: open
+    hosts: [esa-worldcover.org, esa-worldcover.s3.eu-central-1.amazonaws.com]
+    docs: https://esa-worldcover.org/
+    data: ['global land cover at 10 m, 2021 edition']
+    used_by: {VRE_studies_BGD: land availability and cropland scenarios, RESource: terrain type for grid routing}
+    notes:
+      - Tiles are downloaded by hand for VRE_studies_BGD.
+  hydat:
+    title: HYDAT, National Water Data Archive (Water Survey of Canada)
+    access: open
+    hosts: [wateroffice.ec.gc.ca, collaboration.cmc.ec.gc.ca]
+    docs: https://wateroffice.ec.gc.ca/
+    data: ['historical river flow and water level at Canadian stations, as one SQLite file']
+    used_by: {PyPSA_BC: river flow checks in the hydro cascade studies}
+    notes:
+      - The download file name contains its release date, so an old link can stop working.
+  statcan:
+    title: Statistics Canada
+    access: open
+    hosts: [statcan.gc.ca]
+    docs: https://www150.statcan.gc.ca/n1/en/type/data
+    data: [monthly electricity generation (table 25-10-0015), population by province (table 17-10-0009)]
+    used_by: {PyPSA_BC: generation and wind energy calibration}

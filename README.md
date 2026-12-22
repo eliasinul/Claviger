@@ -52,6 +52,8 @@ storage. [How to keep and move your vault](https://github.com/eliasinul/Claviger
 
 Something wrong: [see the fixes](https://github.com/eliasinul/Claviger/wiki/Troubleshooting).
 
+**Use other data?** [Add your own data sources](https://github.com/eliasinul/Claviger/wiki/Add-a-service) to the registry, no code needed.
+
 ## More
 
 [Why I created it](https://github.com/eliasinul/Claviger/wiki#why-i-created-this-tool) · [Similar tools](https://github.com/eliasinul/Claviger/wiki/Similar-tools) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
