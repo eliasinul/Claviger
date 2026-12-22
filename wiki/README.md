@@ -154,6 +154,8 @@ Do not use `pip install claviger`: that is [a different tool with the same name]
 3. [Use your keys](Use-your-keys.md)
 4. [Back up and restore](Back-up-and-restore.md)
 
+**New here?** [Follow one example project](Example-project.md) from the first key to the backup.
+
 ## Look something up
 
 - [Commands](Commands.md)

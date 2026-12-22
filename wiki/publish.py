@@ -23,6 +23,7 @@ SIDEBAR = """**[Claviger](Home)**
 4. [Back up and restore](Back-up-and-restore)
 
 **More**
+- [Example project](Example-project)
 - [GitHub Codespaces](Codespaces)
 - [Commands](Commands)
 - [If something goes wrong](Troubleshooting)

@@ -1,5 +1,7 @@
 # Use your keys
 
+To see all the steps in one project, follow the [example project](Example-project.md).
+
 First read what the service gives and how it is used:
 
 ```bash
