@@ -60,3 +60,19 @@ def test_every_service_is_documented():
         assert svc["title"] and svc["docs"] and svc["data"], name
         if svc["access"] == "key":
             assert svc["use"], name
+
+
+@pytest.mark.parametrize("name,expected", [
+    ("coders", "your_coders_key"),
+    ("edh", "your_earth_data_hub_token"),
+    ("cds", "your_cds_key"),
+    ("zotero", "your_zotero_key"),
+    ("gdrive", "https://drive.usercontent.google.com/download?id=your_file_id"),
+])
+def test_readme_examples_are_readable(tmp_path, name, expected):
+    svc = c.registry()[name]
+    readme = (c.ROOT / "README.md").read_text()
+    example = readme.split(f"**`{svc['file']}`**", 1)[1].split("```", 2)[1].split("\n", 1)[1]
+    f = tmp_path / svc["file"]
+    f.write_text(example)
+    assert c.secrets_in(f, svc["format"]) == [expected]
