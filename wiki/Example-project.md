@@ -80,12 +80,12 @@ Add the packages to your project, for example with `uv add pyyaml requests`. The
 ```python
 import sys
 sys.path.insert(0, "/home/you/work/Claviger")   # your Claviger folder
-from el_claviger import load
+from el_claviger import claviger_key
 import requests
 
 response = requests.get(
     "https://api.sesit.ca/generators",
-    params={"province": "BC", "key": load("coders")},   # do not print the key
+    params={"province": "BC", "key": claviger_key("coders")},   # do not print the key
 )
 response.raise_for_status()
 print(len(response.json()), "generators")
@@ -145,7 +145,7 @@ The backup holds the keys, not the links, so run `link` again for each project t
 
 | You want to | Use |
 |---|---|
-| read a key in Python | `load("coders")` |
+| read a key in Python | `claviger_key("coders")` |
 | give a key to one program | `./el_claviger.py run edh -- <command>` |
 | give a key file to a project | `./el_claviger.py link coders <project>` |
 | look for leaked keys | `./el_claviger.py leaks <project>` |

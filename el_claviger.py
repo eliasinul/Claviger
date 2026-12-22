@@ -6,7 +6,7 @@
 """el_claviger, the key-bearer: one place for API keys and what each one is for.
 
 Key values are never printed. `run` hands a key to a program through its
-environment, and `load()` returns it to Python code.
+environment, and `claviger_key()` returns it to Python code.
 """
 
 from __future__ import annotations
@@ -94,7 +94,7 @@ def secrets_in(path: Path, fmt: str) -> list[str]:
     raise ValueError(f"unknown format {fmt}")
 
 
-def load(name: str) -> str:
+def claviger_key(name: str) -> str:
     """Return the key of a service, for use from Python. Do not print or log it."""
     svc = service(name)
     if "format" not in svc:
@@ -319,7 +319,7 @@ def cmd_run(a):
         sys.exit("Give a command after --")
     if not key_path(a.service).is_file():
         sys.exit(f"{key_path(a.service)} is missing.")
-    extra = {svc["env"]: load(a.service)} if "env" in svc else {svc["env_path"]: str(key_path(a.service))}
+    extra = {svc["env"]: claviger_key(a.service)} if "env" in svc else {svc["env_path"]: str(key_path(a.service))}
     os.execvpe(command[0], command, {**os.environ, **extra})
 
 

@@ -88,4 +88,4 @@ def test_wiki_registry_examples_work(tmp_path, monkeypatch):
     (tmp_path / services["myapi"]["file"]).write_text("dummy_key\n")
     assert c.identify("https://data.example.org/file") == "mydata"
     assert c.identify("https://api.example.com/v1") == "myapi"
-    assert c.load("myapi") == "dummy_key"
+    assert c.claviger_key("myapi") == "dummy_key"

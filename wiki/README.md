@@ -76,7 +76,7 @@ flowchart LR
     P[Your key files] -->|collect| K["keys/<br>on your computer"]
     K -->|link| A["Any repo, clone or fork"]
     K -->|run| B[Programs]
-    K -->|load| C[Python code]
+    K -->|claviger_key| C[Python code]
     K <-->|lock / unlock| V["vault.gpg<br>encrypted, in your private storage"]
 ```
 

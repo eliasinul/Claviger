@@ -9,7 +9,7 @@ Use it to:
 - [create your own `vault.gpg`](#create-your-own-vault) without installing anything.
 
 In a Codespace you can type `el_claviger` instead of `./el_claviger.py` in every command in this wiki, and
-Python code can use `from el_claviger import load` directly.
+Python code can use `from el_claviger import claviger_key` directly.
 
 ## Open your vault
 

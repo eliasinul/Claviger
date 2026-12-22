@@ -50,7 +50,7 @@ Key is sent as: query parameter ?key=`<key>`
 **How to use**
 
 - RESource and PyPSA_BC read credentials/coders_api.yaml by themselves; run the workflow normally.
-- In Python: requests.get("https://api.sesit.ca/generators", params={"province": "BC", "key": load("coders")})
+- In Python: requests.get("https://api.sesit.ca/generators", params={"province": "BC", "key": claviger_key("coders")})
 - Table names: the /tables address lists them.
 
 **Data used**

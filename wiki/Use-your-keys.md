@@ -14,7 +14,7 @@ Then choose the way that fits your program:
 |---|---|
 | reads a file in `credentials/` | [A. Link](#a-link-it-to-a-project) |
 | reads an environment variable | [B. Run](#b-run-a-program-with-it) |
-| is your own Python code | [C. Load](#c-load-it-in-python) |
+| is your own Python code | [C. Import](#c-import-it-in-python) |
 
 ## A. Link it to a project
 
@@ -44,14 +44,14 @@ For any program that takes the key from an environment variable. This works for 
 ./el_claviger.py run edh -- python my_script.py
 ```
 
-## C. Load it in Python
+## C. Import it in Python
 
 ```python
 import sys
 sys.path.insert(0, "/path/to/Claviger")   # the folder you downloaded
-from el_claviger import load
+from el_claviger import claviger_key
 
-key = load("coders")                      # do not print it
+key = claviger_key("coders")              # do not print it
 ```
 
 Your own environment needs PyYAML for this: `uv add pyyaml`, `pip install pyyaml` or

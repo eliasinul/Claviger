@@ -56,8 +56,7 @@ does not need them.
 
 ## 3. Download el_claviger
 
-The repo is private, so GitHub asks who you are. For the password it wants a **token**, not your
-GitHub password. Create one at <https://github.com/settings/tokens> with access to this repo.
+The repo is public, so you need no GitHub account or token to download it.
 
 ```bash
 mkdir -p ~/work
