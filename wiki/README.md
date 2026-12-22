@@ -1,12 +1,12 @@
-<p align="center"><img src="images/logo.svg" alt="Claviger logo: a key" width="120"></p>
+<p align="center"><img src="images/logo.svg" alt="el_claviger logo: a key" width="120"></p>
 
-<h1 align="center">Claviger wiki</h1>
+<h1 align="center">el_claviger wiki</h1>
 
-<p align="center">Say it <strong>KLAV-ih-jer</strong> (/ˈklævɪdʒər/)</p>
+<p align="center">Say it <strong>el KLAV-ih-jer</strong> (/ɛl ˈklævɪdʒər/)</p>
 
-<p align="center"><em>Latin: key-bearer.</em> One place for your API keys and solver licences.</p>
+<p align="center"><em>Claviger is Latin for key-bearer.</em> One place for your API keys and solver licences.</p>
 
-> **🧩 You can add your own services.** Claviger comes with 34, and you can extend it with any data
+> **🧩 You can add your own services.** el_claviger comes with 34, and you can extend it with any data
 > source or API you use. Add a few lines to `registry.yaml`; no code is needed.
 > [See how to add your own](Add-a-service.md).
 
@@ -32,7 +32,7 @@ own rules and address to remember.
 | Technology and cost | NREL ATB (National Renewable Energy Laboratory, Annual Technology Baseline), Open Energy Platform turbine library |
 
 I wanted one place that holds my keys, tells me what each one is for, and works with any project
-without changing it. So I made Claviger.
+without changing it. So I made el_claviger.
 
 ## The problem
 
@@ -43,7 +43,7 @@ Energy models take data from many services, and most of those services want a ke
 - a key can end up on GitHub by accident;
 - a new computer means hunting for every key again.
 
-## What Claviger does
+## What el_claviger does
 
 | Problem | Answer |
 |---|---|
@@ -54,7 +54,7 @@ Energy models take data from many services, and most of those services want a ke
 
 ## Lightweight, and made for your tools
 
-Claviger is very lightweight: one Python script and one small package, PyYAML. There is no server, no
+el_claviger is very lightweight: one Python script and one small package, PyYAML. There is no server, no
 background program and no account beyond GitHub.
 
 It is purpose-built to integrate with the tools developers already use: git, the terminal, Python,
@@ -117,7 +117,7 @@ not push or share them. For other services, check the licence before you share w
 
 ## Licences
 
-Claviger itself is under the [MIT licence](../LICENSE): you may use, change and share it if you keep
+el_claviger itself is under the [MIT licence](../LICENSE): you may use, change and share it if you keep
 the licence text. Its one required package, PyYAML, is under the MIT licence too.
 
 That licence covers the tool, **not the data** you download with your keys. Each source has its own
@@ -141,12 +141,12 @@ Other good tools store or share secrets: [pass and gopass](https://github.com/go
 [1Password CLI](https://developer.1password.com/docs/cli/), [Doppler](https://www.doppler.com/) and
 [Infisical](https://infisical.com/). Many of them do more, especially for teams.
 
-Claviger stays small, and adds a guide to what each key opens and which projects use it.
+el_claviger stays small, and adds a guide to what each key opens and which projects use it.
 [Similar tools](Similar-tools.md) compares them and says when to choose another one.
 
 ## Start here
 
-Do not use `pip install claviger`: that is [a different tool with the same name](Install.md#4-optional-use-claviger-from-any-folder).
+Do not use `pip install claviger`: that is [a different tool with a similar name](Install.md#4-optional-use-el_claviger-from-any-folder).
 
 1. [Install](Install.md), or use [GitHub Codespaces](Codespaces.md) with nothing to install.
    You can also [create your own `vault.gpg`](Codespaces.md#create-your-own-vault) there

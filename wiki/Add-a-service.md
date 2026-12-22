@@ -1,6 +1,6 @@
 # Add your own data sources
 
-Claviger knows the services listed in one text file, `registry.yaml`. Add an entry there and Claviger
+el_claviger knows the services listed in one text file, `registry.yaml`. Add an entry there and el_claviger
 can recognise your data source, explain it and, if it needs a key, hand that key to your programs. You
 do not need to write any code.
 
@@ -43,7 +43,7 @@ Save the key alone on one line in `keys/myapi_api.yaml`, then add:
     get_key: https://example.com/account
     docs: https://example.com/docs
     use:
-      - './claviger.py run myapi -- python job.py'
+      - './el_claviger.py run myapi -- python job.py'
     data:
       - 'hourly wind speed'
     notes:
@@ -75,11 +75,11 @@ The top of `registry.yaml` lists every field and format.
 ### Check it
 
 ```bash
-./claviger.py guide mydata                             # shows your entry
-./claviger.py identify https://data.example.org/file   # should answer: mydata
-./claviger.py scan ../my-project                       # finds it in your project
-./claviger.py status                                   # for a key: should say ok
-./claviger.py book                                     # adds it to GUIDE.md
+./el_claviger.py guide mydata                             # shows your entry
+./el_claviger.py identify https://data.example.org/file   # should answer: mydata
+./el_claviger.py scan ../my-project                       # finds it in your project
+./el_claviger.py status                                   # for a key: should say ok
+./el_claviger.py book                                     # adds it to GUIDE.md
 ```
 
 If you see an error, look first for a missing quote or wrong spaces at the start of a line.
@@ -88,7 +88,7 @@ If you see an error, look first for a missing quote or wrong spaces at the start
 
 - **Useful to others?** Send it as a pull request with `registry.yaml` and `GUIDE.md`, see
   [Contributing](../CONTRIBUTING.md).
-- **Only for you?** Keep it in your own private fork. An update of Claviger can then change the same
+- **Only for you?** Keep it in your own private fork. An update of el_claviger can then change the same
   file, so git may ask you to merge the two versions.
 
 ## What is in the Claviger folder
@@ -97,7 +97,7 @@ If you see an error, look first for a missing quote or wrong spaces at the start
 |---|---|---|
 | [`GUIDE.md`](../GUIDE.md) | every service, its key, how to use it, what data it gives | yes |
 | `registry.yaml` | the source of the guide: hosts, file names, data, projects | yes |
-| `claviger.py` | the script | yes |
+| `el_claviger.py` | the script | yes |
 | `keys/` | the real key files and solver licences | **no** |
 | `vault.gpg` | encrypted copy of `keys/`, made by `lock` | **no**; keep it in your private storage |
 | `.devcontainer/` | the Codespaces setup | yes |

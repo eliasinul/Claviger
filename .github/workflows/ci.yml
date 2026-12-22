@@ -24,4 +24,4 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked pytest -q
       - name: GUIDE.md matches registry.yaml
-        run: uv run --locked claviger book && git diff --exit-code GUIDE.md
+        run: uv run --locked el_claviger book && git diff --exit-code GUIDE.md

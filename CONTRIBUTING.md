@@ -12,7 +12,7 @@ git config core.hooksPath hooks
 ```bash
 uv run pytest
 uv run ruff check .
-./claviger.py book       # only if you changed registry.yaml
+./el_claviger.py book       # only if you changed registry.yaml
 ```
 
 GitHub runs the same checks on every push and pull request.

@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/eliasinul/Claviger"
-SIDEBAR = """**[Claviger](Home)**
+SIDEBAR = """**[el_claviger](Home)**
 
 **Start here**
 1. [Install](Install)

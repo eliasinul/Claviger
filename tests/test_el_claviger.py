@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-import claviger as c
+import el_claviger as c
 
 
 @pytest.mark.parametrize("thing,name", [

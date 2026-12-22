@@ -1,6 +1,6 @@
 # Save your keys
 
-Already have key files in your projects? `./claviger.py collect` copies them for you. Otherwise,
+Already have key files in your projects? `./el_claviger.py collect` copies them for you. Otherwise,
 make them by hand as below.
 
 ## File names and formats
@@ -65,7 +65,7 @@ your_username:your_zotero_key
 1. Open the file in a text editor, not in Word. In the terminal: `nano keys/coders_api.yaml`.
    Paste the text, then press Ctrl+O and Enter to save, and Ctrl+X to close.
 2. Make it private: `chmod 600 keys/coders_api.yaml`.
-3. Check it: `./claviger.py status` should say `ok`. This checks that the file exists and is
+3. Check it: `./el_claviger.py status` should say `ok`. This checks that the file exists and is
    private, not that the provider accepts the key.
 4. Update the encrypted backup, see [Back up and restore](Back-up-and-restore.md).
 
@@ -74,15 +74,15 @@ your_username:your_zotero_key
 In RESource, PyPSA_BC and VRE_studies_WB6 the files in `credentials/` are links to `keys/`.
 Editing either one changes the same file. For CDS, Gurobi, GitHub, rclone and SSH the programs
 read the original in the home folder, so change that one and then run
-`./claviger.py collect --force`. That command replaces every vault copy that differs from its source.
+`./el_claviger.py collect --force`. That command replaces every vault copy that differs from its source.
 
 Never put a real key in this wiki, in `registry.yaml` or in `GUIDE.md`: they go to GitHub.
 
 ## Replace a key
 
-1. Create the new key at the provider. `./claviger.py guide <service>` shows the address if known.
+1. Create the new key at the provider. `./el_claviger.py guide <service>` shows the address if known.
 2. Revoke the old key there.
-3. Save the new one as above, then run `./claviger.py lock` again.
+3. Save the new one as above, then run `./el_claviger.py lock` again.
 
 Linked projects pick up the change. Projects with their own copy do not.
 

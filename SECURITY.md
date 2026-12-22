@@ -7,12 +7,12 @@ key, or that shows how to get one.
 
 ## If a key has leaked
 
-1. Revoke it at the provider first. `./claviger.py guide <service>` shows the address if known.
+1. Revoke it at the provider first. `./el_claviger.py guide <service>` shows the address if known.
 2. Create a new key and follow [Replace a key](wiki/Save-your-keys.md#replace-a-key).
 
 Deleting the file from git is not enough: the key stays in the history.
 
-## What Claviger protects, and what it does not
+## What el_claviger protects, and what it does not
 
 - Files in `keys/` are plain text. Only file permissions protect them on your computer.
 - `vault.gpg` is encrypted with AES-256 through `gpg`. It is as strong as its passphrase, and

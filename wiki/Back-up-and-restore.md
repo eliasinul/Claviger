@@ -1,12 +1,12 @@
 # Back up and restore
 
 `vault.gpg` is one encrypted file that holds all your keys. Keep it in private storage, plug it into
-Claviger on any computer, and you are good to go.
+el_claviger on any computer, and you are good to go.
 
 ## Make the file
 
 ```bash
-./claviger.py lock
+./el_claviger.py lock
 ```
 
 `lock` asks for a passphrase and writes `vault.gpg` in the `Claviger` folder. Choose a long passphrase
@@ -18,7 +18,7 @@ and keep it in a password manager: without it the file cannot be opened, by anyo
 ## Where to keep vault.gpg
 
 Until you copy it somewhere else, your backup is only on this computer. Git ignores it here, so it
-does not go to the Claviger repo.
+does not go to the el_claviger repo.
 
 | Place | How |
 |---|---|
@@ -33,7 +33,7 @@ does not go to the Claviger repo.
 ## Plug it in on another computer
 
 1. Follow [Install](Install.md).
-2. Copy your `vault.gpg` into the `Claviger` folder, next to `claviger.py`:
+2. Copy your `vault.gpg` into the `Claviger` folder, next to `el_claviger.py`:
 
    ```bash
    cp /path/to/your/vault.gpg .
@@ -42,15 +42,15 @@ does not go to the Claviger repo.
 3. Restore the keys and check them:
 
    ```bash
-   ./claviger.py unlock
-   ./claviger.py status
+   ./el_claviger.py unlock
+   ./el_claviger.py status
    ```
 
 Good to go: [use your keys](Use-your-keys.md). The Gurobi licence is tied to one computer, so get a
 new one there.
 
 If a key on this computer differs from the one in the file, `unlock` keeps yours and says so. To take
-the one in the file, run `./claviger.py unlock --force`.
+the one in the file, run `./el_claviger.py unlock --force`.
 
 ## Keep it up to date
 

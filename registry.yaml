@@ -65,7 +65,7 @@ services:
     use:
       - 'In a RESource config set weather.cutout.module: era5-edh, then run the workflow.'
       - 'Check it from PyPSA_BC: uv run python -m pypsa_bc.edh --check'
-      - 'Other programs: ./claviger.py run edh -- python job.py'
+      - 'Other programs: ./el_claviger.py run edh -- python job.py'
     data:
       - ERA5 hourly single levels (reanalysis-era5-single-levels-v0.zarr) for atlite wind and solar cutouts
     used_by:
@@ -87,7 +87,7 @@ services:
     docs: https://cds.climate.copernicus.eu/how-to-api
     use:
       - 'In a RESource config set weather.cutout.module: era5.'
-      - 'In Python: cdsapi.Client() finds ~/.cdsapirc; for the vault copy use ./claviger.py run cds -- python job.py'
+      - 'In Python: cdsapi.Client() finds ~/.cdsapirc; for the vault copy use ./el_claviger.py run cds -- python job.py'
     data:
       - ERA5 hourly fields for cutouts, through a request queue
     used_by:
@@ -192,7 +192,7 @@ services:
     docs: https://www.gurobi.com/
     use:
       - 'Default: any Gurobi program finds ~/gurobi.lic.'
-      - 'With the vault copy: ./claviger.py run gurobi -- python solve.py'
+      - 'With the vault copy: ./el_claviger.py run gurobi -- python solve.py'
     data: [solver licence, not a data source]
     used_by:
       PyPSA_BC, BC_Nexus, BC_Combined_Modelling, WB-OEMC, Fleet_Electrification: optimisation models

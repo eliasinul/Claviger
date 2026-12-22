@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Claviger, the key-bearer: one place for API keys and what each one is for.
+"""el_claviger, the key-bearer: one place for API keys and what each one is for.
 
 Key values are never printed. `run` hands a key to a program through its
 environment, and `load()` returns it to Python code.
@@ -32,7 +32,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 KEYS = ROOT / "keys"
 VAULT = ROOT / "vault.gpg"
-WORK = Path(os.environ.get("CLAVIGER_WORK", ROOT.parent))
+WORK = Path(os.environ.get("EL_CLAVIGER_WORK", ROOT.parent))
 SKIP = {".git", ".venv", "venv", "node_modules", "site-packages", "__pycache__", ".snakemake", "_build"}
 TEXT = {".py", ".yaml", ".yml", ".json", ".toml", ".smk", ".md", ".ipynb", ".cfg", ".ini", ".txt", ".sh", ".env", ".r"}
 MAX_BYTES = 20_000_000
@@ -207,7 +207,7 @@ def cmd_guide(a):
 def cmd_book(_):
     """Write GUIDE.md from registry.yaml, so the two never disagree."""
     services = registry()
-    out = ["# Guide to my data services", "", "Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this one.", ""]
+    out = ["# Guide to my data services", "", "Written by `./el_claviger.py book` from `registry.yaml`. Edit that file, not this one.", ""]
     out += ["| Service | Key | Data |", "|---|---|---|"]
     for name, svc in services.items():
         key = "none needed" if svc["access"] == "open" else f"`keys/{svc['file']}`" if "file" in svc else f"`{svc['external']}`" if "external" in svc else "not held"
@@ -409,7 +409,7 @@ def cmd_unlock(a):
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="claviger", description=__doc__)
+    parser = argparse.ArgumentParser(prog="el_claviger", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     def add(name, func, text):

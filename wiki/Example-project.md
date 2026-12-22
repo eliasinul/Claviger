@@ -1,11 +1,11 @@
-# Example: use Claviger in your project
+# Example: use el_claviger in your project
 
 This page follows one new project, `my-energy-study`, from start to finish. It needs two keys:
 
 - **CODERS** (Canadian Open-source Database for Energy Research and Systems modelling), for power plants;
 - **EDH** (Earth Data Hub), for ERA5 weather data.
 
-You save each key once in Claviger. After that, any project can use it. The two folders sit side by side:
+You save each key once in el_claviger. After that, any project can use it. The two folders sit side by side:
 
 ```text
 work/
@@ -13,7 +13,7 @@ work/
 └── my-energy-study/     your project
 ```
 
-## 1. Get Claviger
+## 1. Get el_claviger
 
 [Install](Install.md) `git`, `gpg` and `uv` first. Then:
 
@@ -27,8 +27,8 @@ git config core.hooksPath hooks      # refuse commits that contain a key
 ## 2. Find out where to get each key
 
 ```bash
-./claviger.py guide coders
-./claviger.py guide edh
+./el_claviger.py guide coders
+./el_claviger.py guide edh
 ```
 
 Each guide shows what the service gives, where to get a key and how to use it.
@@ -55,7 +55,7 @@ Make them private and check them:
 
 ```bash
 chmod 600 keys/coders_api.yaml keys/edh_api.yaml
-./claviger.py status
+./el_claviger.py status
 ```
 
 Both should say `ok`. For other services, see [Save your keys](Save-your-keys.md).
@@ -63,7 +63,7 @@ Both should say `ok`. For other services, see [Save your keys](Save-your-keys.md
 ## 4. Make a backup
 
 ```bash
-./claviger.py lock
+./el_claviger.py lock
 ```
 
 This asks for a passphrase and makes `vault.gpg`. Copy that file to
@@ -80,7 +80,7 @@ Add the packages to your project, for example with `uv add pyyaml requests`. The
 ```python
 import sys
 sys.path.insert(0, "/home/you/work/Claviger")   # your Claviger folder
-from claviger import load
+from el_claviger import load
 import requests
 
 response = requests.get(
@@ -101,10 +101,10 @@ import os
 token = os.environ["EARTHDATAHUB_API_KEY"]   # do not print it
 ```
 
-Start it through Claviger, from the `Claviger` folder:
+Start it through el_claviger, from the `Claviger` folder:
 
 ```bash
-./claviger.py run edh -- python ../my-energy-study/weather.py
+./el_claviger.py run edh -- python ../my-energy-study/weather.py
 ```
 
 Only that program receives the key. `run` works for `edh`, `cds`, `gurobi` and `rclone`, not for
@@ -117,7 +117,7 @@ git repo that ignores that folder, or `link` stops.
 
 ```bash
 echo "credentials/" >> ../my-energy-study/.gitignore
-./claviger.py link coders ../my-energy-study
+./el_claviger.py link coders ../my-energy-study
 ```
 
 The project now has `credentials/coders_api.yaml`, a link to the file in `keys/`. When you change the
@@ -126,17 +126,17 @@ key in `keys/`, every linked project gets the new one.
 ## 6. Check before you push
 
 ```bash
-./claviger.py leaks ../my-energy-study
+./el_claviger.py leaks ../my-energy-study
 ```
 
 It should say `0 tracked file(s) contain a key`. It does not search git history.
 
 ## 7. Move to another computer
 
-Clone Claviger there, copy your `vault.gpg` into the folder, and run:
+Clone el_claviger there, copy your `vault.gpg` into the folder, and run:
 
 ```bash
-./claviger.py unlock
+./el_claviger.py unlock
 ```
 
 The backup holds the keys, not the links, so run `link` again for each project that needs it.
@@ -146,10 +146,10 @@ The backup holds the keys, not the links, so run `link` again for each project t
 | You want to | Use |
 |---|---|
 | read a key in Python | `load("coders")` |
-| give a key to one program | `./claviger.py run edh -- <command>` |
-| give a key file to a project | `./claviger.py link coders <project>` |
-| look for leaked keys | `./claviger.py leaks <project>` |
-| back up and restore | `./claviger.py lock` and `./claviger.py unlock` |
+| give a key to one program | `./el_claviger.py run edh -- <command>` |
+| give a key file to a project | `./el_claviger.py link coders <project>` |
+| look for leaked keys | `./el_claviger.py leaks <project>` |
+| back up and restore | `./el_claviger.py lock` and `./el_claviger.py unlock` |
 
 Service not in the list? [Add your own](Add-a-service.md).
 

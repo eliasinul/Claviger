@@ -1,6 +1,6 @@
 # Guide to my data services
 
-Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this one.
+Written by `./el_claviger.py book` from `registry.yaml`. Edit that file, not this one.
 
 | Service | Key | Data |
 |---|---|---|
@@ -79,7 +79,7 @@ Get or replace the key: <https://earthdatahub.destine.eu/account-settings>
 
 - In a RESource config set weather.cutout.module: era5-edh, then run the workflow.
 - Check it from PyPSA_BC: uv run python -m pypsa_bc.edh --check
-- Other programs: ./claviger.py run edh -- python job.py
+- Other programs: ./el_claviger.py run edh -- python job.py
 
 **Data used**
 
@@ -103,7 +103,7 @@ Get or replace the key: <https://cds.climate.copernicus.eu/how-to-api>
 **How to use**
 
 - In a RESource config set weather.cutout.module: era5.
-- In Python: cdsapi.Client() finds ~/.cdsapirc; for the vault copy use ./claviger.py run cds -- python job.py
+- In Python: cdsapi.Client() finds ~/.cdsapirc; for the vault copy use ./el_claviger.py run cds -- python job.py
 
 **Data used**
 
@@ -222,7 +222,7 @@ Get or replace the key: <https://portal.gurobi.com/>
 **How to use**
 
 - Default: any Gurobi program finds ~/gurobi.lic.
-- With the vault copy: ./claviger.py run gurobi -- python solve.py
+- With the vault copy: ./el_claviger.py run gurobi -- python solve.py
 
 **Data used**
 

@@ -54,7 +54,7 @@ uv --version
 If you have no administrator rights, ask your IT support for `git` and `gpg`. The `uv` line
 does not need them.
 
-## 3. Download Claviger
+## 3. Download el_claviger
 
 The repo is private, so GitHub asks who you are. For the password it wants a **token**, not your
 GitHub password. Create one at <https://github.com/settings/tokens> with access to this repo.
@@ -73,7 +73,7 @@ every download.
 Now start the script for the first time. It needs the internet, and may download Python:
 
 ```bash
-./claviger.py status
+./el_claviger.py status
 ```
 
 You should see a list of services. `missing` is normal on a new computer: the keys are not on
@@ -81,16 +81,16 @@ GitHub. What to do next depends on your case:
 
 | Your case | Do this |
 |---|---|
-| You have a `vault.gpg` | copy it into the `Claviger` folder, run `./claviger.py unlock` and type the passphrase |
-| Your keys are in sibling projects or in the home folder | `./claviger.py collect` |
+| You have a `vault.gpg` | copy it into the `Claviger` folder, run `./el_claviger.py unlock` and type the passphrase |
+| Your keys are in sibling projects or in the home folder | `./el_claviger.py collect` |
 | You have no key files yet | go on to [Save your keys](Save-your-keys.md) |
 
 `collect` looks in the folder that contains `Claviger`. If the projects are somewhere else, use
-`CLAVIGER_WORK=/path/to/projects ./claviger.py collect`.
+`EL_CLAVIGER_WORK=/path/to/projects ./el_claviger.py collect`.
 
-All `./claviger.py` commands in this wiki are typed inside the `Claviger` folder.
+All `./el_claviger.py` commands in this wiki are typed inside the `Claviger` folder.
 
-## 4. Optional: use `claviger` from any folder
+## 4. Optional: use `el_claviger` from any folder
 
 Install it as a package. Run this inside the `Claviger` folder:
 
@@ -98,12 +98,12 @@ Install it as a package. Run this inside the `Claviger` folder:
 uv tool install --editable .
 ```
 
-You can then type `claviger` instead of `./claviger.py`, in any folder. Keep the `Claviger` folder,
-because your keys and vault stay in it, and keep `--editable`, because it does not work without it.
+You can then type `el_claviger` instead of `./el_claviger.py`, in any folder. Keep the `Claviger`
+folder, because your keys and vault stay in it, and keep `--editable`, because it does not work without it.
 
 **Do not run `pip install claviger`.** That installs [a different tool](https://pypi.org/project/claviger/)
-with the same name, for SSH keys. This Claviger is not on PyPI, the Python package site; install it only
-from this repo. Both tools use the command name `claviger`, so do not install the two together.
+with a similar name, for SSH keys. el_claviger is not on PyPI, the Python package site; install it only
+from this repo.
 
 If the command is not found, run `uv tool update-shell` and open a new terminal.
 
