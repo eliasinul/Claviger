@@ -15,6 +15,7 @@ repo: every project, clone or fork can use the same vault.
 
 It holds keys for services such as CODERS (Canadian Open-source Database for Energy Research and
 Systems modelling), ERA5 weather data (ECMWF Reanalysis, version 5) and CLC (CORINE Land Cover).
+[See all the data sources](https://github.com/eliasinul/Claviger/wiki#why-i-created-this-tool).
 **These keys must never be pushed to git**; keep the encrypted `vault.gpg` in your own
 private storage.
 [See the full names and the rules](https://github.com/eliasinul/Claviger/wiki#services-and-their-full-names).

@@ -100,6 +100,11 @@ uv tool install --editable .
 
 You can then type `claviger` instead of `./claviger.py`, in any folder. Keep the `Claviger` folder,
 because your keys and vault stay in it, and keep `--editable`, because it does not work without it.
+
+**Do not run `pip install claviger`.** That installs [a different tool](https://pypi.org/project/claviger/)
+with the same name, for SSH keys. This Claviger is not on PyPI, the Python package site; install it only
+from this repo. Both tools use the command name `claviger`, so do not install the two together.
+
 If the command is not found, run `uv tool update-shell` and open a new terminal.
 
 ---

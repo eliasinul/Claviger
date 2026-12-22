@@ -10,6 +10,21 @@ I build energy system models, and each project needs data from several services.
 up scattered: the key for CODERS (Canadian Open-source Database for Energy Research and Systems
 modelling) alone sat in three projects, and others were in my home folder. Each new project or fork meant finding the right key, copying it again and remembering how to use it.
 
+These are the main data sources I use. Those marked 🔑 need a key; the others are open, each with its
+own rules and address to remember.
+
+| Topic | Data sources |
+|---|---|
+| Weather | 🔑 ERA5 (ECMWF Reanalysis, version 5), from the Earth Data Hub or the Copernicus Climate Data Store |
+| Wind and solar resource | Global Wind Atlas, Global Solar Atlas |
+| Power system | 🔑 CODERS, OpenStreetMap (OSM), BC Hydro, Canadian Wind Turbine Database |
+| Land cover and farmland | 🔑 CLC (CORINE Land Cover), ESA WorldCover (European Space Agency), FAO GAEZ (Food and Agriculture Organization, Global Agro-Ecological Zones), BC Agricultural Land Reserve (ALR) |
+| Protected areas | World Database on Protected Areas (WDPA), Canadian Protected and Conserved Areas Database (CPCAD) |
+| Boundaries and terrain | GADM (Database of Global Administrative Areas), Copernicus DEM (Digital Elevation Model) |
+| Water | HydroSHEDS river basins, HYDAT (Canada's National Water Data Archive) |
+| People and demand | WorldPop, Statistics Canada, Eurostat |
+| Technology and cost | NREL ATB (National Renewable Energy Laboratory, Annual Technology Baseline), Open Energy Platform turbine library |
+
 I wanted one place that holds my keys, tells me what each one is for, and works with any project
 without changing it. So I made Claviger.
 
@@ -94,6 +109,25 @@ can read the repo, now or later, could use them in your name.
 Take care with the data too. CODERS tables are covered by an agreement with the data owners, so do
 not push or share them. For other services, check the licence before you share what you download.
 
+## Licences
+
+Claviger itself is under the [MIT licence](../LICENSE): you may use, change and share it if you keep
+the licence text. Its one required package, PyYAML, is under the MIT licence too.
+
+That licence covers the tool, **not the data** you download with your keys. Each source has its own
+terms. Some that matter most, as of December 2026:
+
+| Source | In short |
+|---|---|
+| CODERS | under an agreement with the data owners; do not push or share the tables |
+| [GADM](https://gadm.org/license.html) | non-commercial use only; no redistribution without permission |
+| [WDPA](https://www.protectedplanet.net/en/legal) | no commercial use without written permission |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | open under the ODbL (Open Database License); credit OpenStreetMap, and share changed data under the same licence |
+| [ERA5](https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on-02-july-2025/13464) | CC BY 4.0 from the Climate Data Store; give credit |
+| [CLC](https://land.copernicus.eu/en/data-policy) | free and open; credit the source |
+
+This is a short guide, not legal advice. Read the source's own terms before you share its data.
+
 ## Similar tools
 
 Other good tools store or share secrets: [pass and gopass](https://github.com/gopasspw/gopass),
@@ -105,6 +139,8 @@ Claviger stays small, and adds a guide to what each key opens and which projects
 [Similar tools](Similar-tools.md) compares them and says when to choose another one.
 
 ## Start here
+
+Do not use `pip install claviger`: that is [a different tool with the same name](Install.md#4-optional-use-claviger-from-any-folder).
 
 1. [Install](Install.md), or use [GitHub Codespaces](Codespaces.md) with nothing to install.
    You can also [create your own `vault.gpg`](Codespaces.md#create-your-own-vault) there
