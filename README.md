@@ -6,6 +6,7 @@ opens and what data I take from it.
 | Path | Content | In git |
 |---|---|---|
 | `keys/` | the real key files and solver licences, one per service | no |
+| [`GUIDE.md`](GUIDE.md) | **start here:** every service, its key, how to use it, what data it gives | yes |
 | `registry.yaml` | each service: hosts, file names, data used, projects | yes |
 | `claviger.py` | the command-line tool and Python loader | yes |
 | `vault.gpg` | encrypted copy of `keys/`, made by `lock` | yes, once made |
@@ -20,6 +21,7 @@ Needs `uv`, and `gpg` for `lock` and `unlock`.
 ./claviger.py identify https://api.sesit.ca/tables
 ./claviger.py scan ../PyPSA_BC            # services a project uses, and unknown APIs
 ./claviger.py collect                     # copy key files from the sibling projects and home
+./claviger.py book                        # rewrite GUIDE.md from registry.yaml
 ./claviger.py link edh ../PyPSA_BC        # symlink the project's key file to the vault
 ./claviger.py run edh -- python job.py    # pass the key as an environment variable
 ./claviger.py run gurobi -- python solve.py  # use the vault's solver licence
@@ -34,7 +36,7 @@ The tool does not print key values. It also does not test whether a key still wo
 
 1. Put the key file in `keys/` and run `chmod 600` on it.
 2. Add an entry to `registry.yaml`; the fields are explained at the top of that file.
-3. Run `./claviger.py status`.
+3. Run `./claviger.py status`, then `./claviger.py book` to update `GUIDE.md`.
 
 ## Back up or move to another computer
 

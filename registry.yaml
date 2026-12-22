@@ -10,6 +10,8 @@
 #             links     YAML of name: signed download link
 #   sources   where `collect` looks, relative to the work folder or from ~; the first that exists is copied
 #   deploy    where projects expect the file; used by `link`
+#   use       how to use the key, step by step
+#   external  key that its own program maintains outside the vault; listed, not copied
 #   hosts     host names that identify the service (subdomains match too)
 #   filenames other file names that identify it
 #   env       environment variable that carries the key
@@ -31,6 +33,10 @@ services:
     how_sent: "query parameter ?key=<key>"
     get_key: https://auth.sesit.ca/if/flow/api-user-signup/
     docs: https://coders.cme-emh.ca/
+    use:
+      - 'RESource and PyPSA_BC read credentials/coders_api.yaml by themselves; run the workflow normally.'
+      - 'In Python: requests.get("https://api.sesit.ca/generators", params={"province": "BC", "key": load("coders")})'
+      - 'Table names: the /tables address lists them.'
     data:
       - generators, storage, existing hydro and generic generation costs (supply)
       - substations and transmission lines, with voltage, length and seasonal ratings (network)
@@ -54,6 +60,10 @@ services:
     env: EARTHDATAHUB_API_KEY
     get_key: https://earthdatahub.destine.eu/account-settings
     docs: https://earthdatahub.destine.eu/docs/data-access.html
+    use:
+      - 'In a RESource config set weather.cutout.module: era5-edh, then run the workflow.'
+      - 'Check it from PyPSA_BC: uv run python -m pypsa_bc.edh --check'
+      - 'Other programs: ./claviger.py run edh -- python job.py'
     data:
       - ERA5 hourly single levels (reanalysis-era5-single-levels-v0.zarr) for atlite wind and solar cutouts
     used_by:
@@ -73,6 +83,9 @@ services:
     filenames: [.cdsapirc]
     get_key: https://cds.climate.copernicus.eu/how-to-api
     docs: https://cds.climate.copernicus.eu/how-to-api
+    use:
+      - 'In a RESource config set weather.cutout.module: era5.'
+      - 'In Python: cdsapi.Client() finds ~/.cdsapirc; for the vault copy use ./claviger.py run cds -- python job.py'
     data:
       - ERA5 hourly fields for cutouts, through a request queue
     used_by:
@@ -95,6 +108,10 @@ services:
     filenames: [clc_api.json, my_saved_key.json]
     how_sent: private key signs a token request to land.copernicus.eu/@@oauth2-token
     docs: https://land.copernicus.eu/
+    use:
+      - 'Sign a token request with the private key (RS256; claims iss=client_id, sub=user_id, aud=token_uri) and post it to token_uri.'
+      - 'Send the returned token as "Authorization: Bearer <token>" to https://land.copernicus.eu/api/@datarequest_post with the DatasetID.'
+      - 'Worked example: WB-OEMC/models/RESource/notebooks/CorineLandCover_CLC/CLC_playground.ipynb. It prints the access token; clear that output before sharing.'
     data:
       - CORINE Land Cover raster, requested through the @datarequest_post endpoint
     used_by:
@@ -115,6 +132,9 @@ services:
     how_sent: Zotero-API-Key header
     get_key: https://www.zotero.org/settings/keys
     docs: https://www.zotero.org/support/dev/web_api/v3/start
+    use:
+      - 'Report only: uv run python -m RESource.zotero_sync --paper <name>'
+      - 'Write to the library: add --apply'
     data:
       - personal reference library; collections under PhD_Thesis, exported to references.bib and references.json
     used_by:
@@ -133,6 +153,8 @@ services:
     hosts: [drive.google.com, drive.usercontent.google.com]
     filenames: [gdrive.yaml]
     docs: https://drive.google.com/
+    use:
+      - 'Download: open the link in keys/gdrive.yaml, or pass it to curl -L -o BC_2024.nc.'
     data:
       - prepared weather cutout BC_2024.nc
     used_by:
@@ -146,6 +168,9 @@ services:
     hosts: [api.eia.gov]
     get_key: https://www.eia.gov/opendata/register.php
     docs: https://www.eia.gov/opendata/documentation.php
+    use:
+      - 'Get a key, save it as keys/eia_api.yaml, and add file and format: bare to this entry.'
+      - 'Address: https://api.eia.gov/v2/ followed by the route and api_key=<key>.'
     data: [US energy statistics]
     used_by:
       pypsa-gsa (cloned from DeltaE): workflow/scripts/eia.py
@@ -163,6 +188,9 @@ services:
     filenames: [gurobi.lic]
     get_key: https://portal.gurobi.com/
     docs: https://www.gurobi.com/
+    use:
+      - 'Default: any Gurobi program finds ~/gurobi.lic.'
+      - 'With the vault copy: ./claviger.py run gurobi -- python solve.py'
     data: [solver licence, not a data source]
     used_by:
       PyPSA_BC, BC_Nexus, BC_Combined_Modelling, WB-OEMC, Fleet_Electrification: optimisation models
@@ -170,6 +198,47 @@ services:
       - Tied to one computer and user (HOSTNAME, HOSTID, USERNAME). Another computer needs its own licence.
       - Gurobi reads ~/gurobi.lic, or the file named by GRB_LICENSE_FILE. The vault holds a copy.
       - The 90-byte gurobi.lic files inside Python environments are the restricted licence shipped with the package.
+
+  github:
+    title: GitHub login used by git
+    access: key
+    external: ~/.git-credentials
+    hosts: [github.com, api.github.com]
+    filenames: [.git-credentials]
+    get_key: https://github.com/settings/tokens
+    docs: https://docs.github.com/en/authentication
+    use:
+      - 'git push and git pull read it through credential.helper=store; nothing else is needed.'
+    data: [code repositories; not a data source]
+    used_by: {all projects: push and pull}
+    notes:
+      - Git maintains this file, so it stays in the home folder; a copy would go out of date.
+
+  rclone:
+    title: rclone remote "myremote" (SFTP server)
+    access: key
+    external: ~/.config/rclone/rclone.conf
+    filenames: [rclone.conf]
+    docs: https://rclone.org/sftp/
+    use:
+      - 'List files: rclone lsd myremote:'
+      - 'Copy files: rclone copy myremote:<folder> <local folder>'
+    data: [files on the SFTP server]
+    notes:
+      - rclone maintains this file, so it stays in the home folder.
+      - RESource google_drive.py needs a Google Drive remote; this file defines only an SFTP one.
+
+  ssh:
+    title: SSH key of this computer
+    access: key
+    external: ~/.ssh/id_rsa
+    filenames: [id_rsa]
+    docs: https://www.openssh.com/manual.html
+    use:
+      - 'ssh and git over SSH use it by default.'
+    data: [remote logins; not a data source]
+    notes:
+      - It identifies this computer, so it stays in ~/.ssh. Create a new key on each computer.
 
   # --- open services: no key needed ---------------------------------------------
   gwa:
@@ -189,7 +258,7 @@ services:
   oep:
     title: Open Energy Platform
     access: open
-    hosts: [openenergy-platform.org]
+    hosts: [openenergy-platform.org, openenergyplatform.org]
     docs: https://openenergy-platform.org/
     data: [wind turbine library, including power curves]
     used_by: {RESource: turbine selection}
@@ -255,3 +324,38 @@ services:
     docs: https://www.hydrosheds.org/
     data: [HydroBASINS drainage basins]
     used_by: {PyPSA_BC: hydro inflow basins}
+  dataverse:
+    title: Harvard Dataverse
+    access: open
+    hosts: [dataverse.harvard.edu]
+    docs: https://dataverse.harvard.edu/
+    data: [cropping intensity at 30 m for 2016-2018, tiles N30E080 and N30E090]
+    used_by: {VRE_studies_BGD: cropland screening scenarios}
+  worldbank:
+    title: World Bank API
+    access: open
+    hosts: [api.worldbank.org]
+    docs: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
+    data: [inputs retrieved by the pypsa-eur workflow]
+    used_by: {WB-OEMC: models/pypsa-eur/rules/retrieve.smk}
+  eurostat:
+    title: Eurostat
+    access: open
+    hosts: [ec.europa.eu]
+    docs: https://ec.europa.eu/eurostat
+    data: [household energy use, nrg_d_hhq]
+    used_by: {WB-OEMC: models/pypsa-eur/scripts/retrieve_eurostat_household_data.py}
+  zenodo:
+    title: Zenodo
+    access: open
+    hosts: [zenodo.org]
+    docs: https://developers.zenodo.org/
+    data: [archived datasets retrieved by the pypsa-eur workflow]
+    used_by: {WB-OEMC: models/pypsa-eur/scripts/_helpers.py}
+  openalex:
+    title: OpenAlex
+    access: open
+    hosts: [api.openalex.org]
+    docs: https://docs.openalex.org/
+    data: [literature search records]
+    used_by: {VRE_studies_BGD: literature check}

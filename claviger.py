@@ -35,7 +35,7 @@ WORK = Path(os.environ.get("CLAVIGER_WORK", ROOT.parent))
 SKIP = {".git", ".venv", "venv", "node_modules", "site-packages", "__pycache__", ".snakemake", "_build"}
 TEXT = {".py", ".yaml", ".yml", ".json", ".toml", ".smk", ".md", ".ipynb", ".cfg", ".ini", ".txt", ".sh", ".env", ".r"}
 MAX_BYTES = 20_000_000
-URL = re.compile(r"https?://[^\s\"'<>)\]\\]+")
+URL = re.compile(r"https?://[^\s\"'<>)\]\\`]+")
 
 
 @lru_cache(maxsize=1)
@@ -52,6 +52,8 @@ def service(name: str) -> dict:
 
 def key_path(name: str) -> Path:
     svc = service(name)
+    if "external" in svc:
+        return Path(svc["external"]).expanduser()
     if "file" not in svc:
         sys.exit(f"{name}: no key file is defined for this service.")
     return KEYS / svc["file"]
@@ -154,7 +156,7 @@ def cmd_status(_):
     for name, svc in registry().items():
         if svc["access"] == "open":
             continue
-        if "file" not in svc:
+        if "file" not in svc and "external" not in svc:
             print(f"{name:<9}no key stored")
             continue
         path = key_path(name)
@@ -162,7 +164,7 @@ def cmd_status(_):
         if path.is_file():
             mode = path.stat().st_mode & 0o777
             state = "ok" if not mode & 0o077 else f"readable by others (mode {mode:o}); run chmod 600"
-            expiry = re.search(r"^EXPIRATION=(\d{4}-\d\d-\d\d)", path.read_text(), re.M) if svc["format"] == "licence" else None
+            expiry = re.search(r"^EXPIRATION=(\d{4}-\d\d-\d\d)", path.read_text(), re.M) if svc.get("format") == "licence" else None
             if expiry:
                 days = (date.fromisoformat(expiry[1]) - date.today()).days
                 state += f", EXPIRED {expiry[1]}" if days < 0 else f", expires {expiry[1]} ({days} days)"
@@ -176,18 +178,41 @@ def cmd_guide(a):
     svc = service(name)
     print(f"{svc['title']}  [{name}]")
     print(f"  access    {'needs a key' if svc['access'] == 'key' else 'open, no key'}")
-    if "file" in svc:
+    if "file" in svc or "external" in svc:
         path = key_path(name)
         print(f"  key file  {path}{'' if path.is_file() else '  (missing)'}")
     for field, label in [("env", "variable"), ("env_path", "path var"), ("how_sent", "sent as"), ("get_key", "get a key"), ("docs", "docs")]:
         if field in svc:
             print(f"  {label:<10}{svc[field]}")
-    for field, label in [("data", "Data used"), ("used_by", "Used by"), ("notes", "Notes")]:
+    for field, label in [("use", "How to use"), ("data", "Data used"), ("used_by", "Used by"), ("notes", "Notes")]:
         if field in svc:
             print(f"  {label}")
             rows = svc[field]
             for row in [f"{k}: {v}" for k, v in rows.items()] if isinstance(rows, dict) else rows:
                 print(f"    - {row}")
+
+
+def cmd_book(_):
+    """Write GUIDE.md from registry.yaml, so the two never disagree."""
+    services = registry()
+    out = ["# Guide to my data services", "", "Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this one.", ""]
+    out += ["| Service | Key | Data |", "|---|---|---|"]
+    for name, svc in services.items():
+        key = "none needed" if svc["access"] == "open" else f"`keys/{svc['file']}`" if "file" in svc else f"`{svc['external']}`" if "external" in svc else "not held"
+        out.append(f"| [{name}](#{name}) | {key} | {'; '.join(svc['data'])} |")
+    for name, svc in services.items():
+        out += ["", f"## {name}", "", f"{svc['title']}. Documentation: <{svc['docs']}>"]
+        if "get_key" in svc:
+            out += ["", f"Get or replace the key: <{svc['get_key']}>"]
+        if "how_sent" in svc:
+            out += ["", f"Key is sent as: {svc['how_sent']}".replace("<key>", "`<key>`")]
+        for field, label in [("use", "How to use"), ("data", "Data used"), ("used_by", "Used by"), ("notes", "Notes")]:
+            rows = svc.get(field)
+            if rows:
+                rows = [f"{k}: {v}" for k, v in rows.items()] if isinstance(rows, dict) else rows
+                out += ["", f"**{label}**", ""] + ["- " + re.sub(r"<[^>]+>", r"`\g<0>`", row) for row in rows]
+    (ROOT / "GUIDE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"GUIDE.md written, {len(services)} services")
 
 
 def cmd_identify(a):
@@ -368,6 +393,7 @@ def main(argv=None) -> int:
     add("list", cmd_list, "every known service")
     add("status", cmd_status, "which keys are present and private")
     add("guide", cmd_guide, "what a service supplies and how to use it").add_argument("service", help="name, URL or file")
+    add("book", cmd_book, "write GUIDE.md, all services on one page")
     add("identify", cmd_identify, "recognise a URL, host, variable or key file").add_argument("thing")
     add("scan", cmd_scan, "find the services a project uses").add_argument("path")
     add("collect", cmd_collect, "copy key files from the work folder").add_argument("--force", action="store_true")

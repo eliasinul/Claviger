@@ -50,3 +50,10 @@ def test_lock_round_trip(tmp_path, monkeypatch):
     c.main(["unlock", "--passphrase-file", str(phrase)])
     assert (keys / "a.yaml").read_text() == "dummy"
     assert (keys / "a.yaml").stat().st_mode & 0o777 == 0o600
+
+
+def test_every_service_is_documented():
+    for name, svc in c.registry().items():
+        assert svc["title"] and svc["docs"] and svc["data"], name
+        if svc["access"] == "key":
+            assert svc["use"], name
