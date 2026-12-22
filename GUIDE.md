@@ -5,6 +5,7 @@ Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this o
 | Service | Key | Data |
 |---|---|---|
 | [coders](#coders) | `keys/coders_api.yaml` | generators, storage, existing hydro and generic generation costs (supply); substations and transmission lines, with voltage, length and seasonal ratings (network) |
+| [coders_yose](#coders_yose) | `keys/coders_api_shared.yaml` | same CODERS tables as the coders entry |
 | [edh](#edh) | `keys/edh_api.yaml` | ERA5 hourly single levels (reanalysis-era5-single-levels-v0.zarr) for atlite wind and solar cutouts |
 | [cds](#cds) | `keys/cdsapirc` | ERA5 hourly fields for cutouts, through a request queue |
 | [clms](#clms) | `keys/clc_api.json` | CORINE Land Cover raster, requested through the @datarequest_post endpoint |
@@ -12,9 +13,9 @@ Written by `./claviger.py book` from `registry.yaml`. Edit that file, not this o
 | [gdrive](#gdrive) | `keys/gdrive.yaml` | prepared weather cutout BC_2024.nc |
 | [eia](#eia) | not held | US energy statistics |
 | [gurobi](#gurobi) | `keys/gurobi.lic` | solver licence; not a data source |
-| [github](#github) | `~/.git-credentials` | code repositories; not a data source |
-| [rclone](#rclone) | `~/.config/rclone/rclone.conf` | files on the SFTP server |
-| [ssh](#ssh) | `~/.ssh/id_rsa` | remote logins; not a data source |
+| [github](#github) | `keys/git-credentials` | code repositories; not a data source |
+| [rclone](#rclone) | `keys/rclone.conf` | files on the SFTP server |
+| [ssh](#ssh) | `keys/id_rsa` | remote logins; not a data source |
 | [gwa](#gwa) | none needed | wind speed at 100 m; capacity factor by IEC class; extreme-load class rasters |
 | [atb](#atb) | none needed | wind and solar capital and operating costs; 2024 edition |
 | [oep](#oep) | none needed | wind turbine library; including power curves |
@@ -62,6 +63,26 @@ Key is sent as: query parameter ?key=`<key>`
 
 - Use http(s)://api.sesit.ca; sesit.dev and 206.12.95.102 are marked deprecated in PyPSA_BC.
 - Subject to an agreement with the data owners (RESource CAN config). Do not redistribute the tables.
+
+## coders_yose
+
+CODERS key of Yose (another person). Documentation: <https://coders.cme-emh.ca/>
+
+**How to use**
+
+- Do not use it for your own work; use the coders entry. Ask Yose before any use.
+
+**Data used**
+
+- same CODERS tables as the coders entry
+
+**Used by**
+
+- BC_Combined_Modelling: old RESource copy in models/RESource
+
+**Notes**
+
+- The file also holds your own CODERS key, the same as in the coders entry.
 
 ## edh
 
@@ -253,7 +274,7 @@ Get or replace the key: <https://github.com/settings/tokens>
 
 **Notes**
 
-- Git maintains this file, so it stays in the home folder; a copy would go out of date.
+- Git keeps using ~/.git-credentials. The vault holds a copy; status says when it is out of date.
 
 ## rclone
 
@@ -270,7 +291,7 @@ rclone remote "myremote" (SFTP server). Documentation: <https://rclone.org/sftp/
 
 **Notes**
 
-- rclone maintains this file, so it stays in the home folder.
+- rclone keeps using its own file. The vault holds a copy; status says when it is out of date.
 - RESource google_drive.py needs a Google Drive remote; this file defines only an SFTP one.
 
 ## ssh
@@ -287,7 +308,7 @@ SSH key of this computer. Documentation: <https://www.openssh.com/manual.html>
 
 **Notes**
 
-- It identifies this computer, so it stays in ~/.ssh. Create a new key on each computer.
+- ssh keeps using ~/.ssh/id_rsa. The vault holds a copy as a backup; prefer a new key on each new computer.
 
 ## gwa
 

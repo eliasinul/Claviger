@@ -69,7 +69,15 @@ def secrets_in(path: Path, fmt: str) -> list[str]:
         return [text.rsplit(":", 1)[1].strip()]
     if fmt == "licence":
         return re.findall(r"^C?KEY=(\S+)", text, re.M)
+    if fmt == "giturl":
+        return re.findall(r"://[^:/@]+:([^@]+)@", text)
+    if fmt == "rclone":
+        return re.findall(r"^(?:pass|key_file_pass|token|client_secret)\s*=\s*(\S+)", text, re.M)
+    if fmt == "pem":
+        return [text]
     data = yaml.safe_load(text)
+    if fmt == "people":
+        return [v.strip() for v in data.values()]
     if fmt == "cdsrc":
         return [data["key"]]
     if fmt == "bare":
@@ -157,7 +165,7 @@ def cmd_status(_):
         if svc["access"] == "open":
             continue
         if "file" not in svc and "external" not in svc:
-            print(f"{name:<9}no key stored")
+            print(f"{name:<12}no key stored")
             continue
         path = key_path(name)
         state = "missing"
@@ -168,7 +176,10 @@ def cmd_status(_):
             if expiry:
                 days = (date.fromisoformat(expiry[1]) - date.today()).days
                 state += f", EXPIRED {expiry[1]}" if days < 0 else f", expires {expiry[1]} ({days} days)"
-        print(f"{name:<9}{state:<36} {path}")
+            original = next((p for p in (WORK / Path(s).expanduser() for s in svc.get("sources", [])) if p.is_file()), None)
+            if original and original.read_bytes() != path.read_bytes():
+                state += ", differs from its source; check, then collect --force"
+        print(f"{name:<12}{state:<36} {path}")
 
 
 def cmd_guide(a):

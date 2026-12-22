@@ -7,11 +7,13 @@
 #             jsonkey   JSON service key with a private_key field
 #             cdsrc     ~/.cdsapirc style, url: and key:
 #             licence   solver licence of NAME=value lines with KEY and maybe EXPIRATION
+#             giturl    git credential store, https://user:token@host
+#             rclone    rclone.conf
+#             pem       private key file
 #             links     YAML of name: signed download link
 #   sources   where `collect` looks, relative to the work folder or from ~; the first that exists is copied
 #   deploy    where projects expect the file; used by `link`
 #   use       how to use the key, step by step
-#   external  key that its own program maintains outside the vault; listed, not copied
 #   hosts     host names that identify the service (subdomains match too)
 #   filenames other file names that identify it
 #   env       environment variable that carries the key
@@ -47,6 +49,20 @@ services:
     notes:
       - Use http(s)://api.sesit.ca; sesit.dev and 206.12.95.102 are marked deprecated in PyPSA_BC.
       - Subject to an agreement with the data owners (RESource CAN config). Do not redistribute the tables.
+
+  coders_yose:
+    title: CODERS key of Yose (another person)
+    access: key
+    file: coders_api_shared.yaml
+    format: people
+    sources: [BC_Combined_Modelling/models/RESource/data/downloaded_data/CODERS/coders_api.yaml]
+    docs: https://coders.cme-emh.ca/
+    use:
+      - 'Do not use it for your own work; use the coders entry. Ask Yose before any use.'
+    data: [same CODERS tables as the coders entry]
+    used_by: {BC_Combined_Modelling: old RESource copy in models/RESource}
+    notes:
+      - The file also holds your own CODERS key, the same as in the coders entry.
 
   edh:
     title: Earth Data Hub (Destination Earth), ERA5 as Zarr
@@ -202,7 +218,9 @@ services:
   github:
     title: GitHub login used by git
     access: key
-    external: ~/.git-credentials
+    file: git-credentials
+    format: giturl
+    sources: [~/.git-credentials]
     hosts: [github.com, api.github.com]
     filenames: [.git-credentials]
     get_key: https://github.com/settings/tokens
@@ -212,12 +230,15 @@ services:
     data: [code repositories; not a data source]
     used_by: {all projects: push and pull}
     notes:
-      - Git maintains this file, so it stays in the home folder; a copy would go out of date.
+      - Git keeps using ~/.git-credentials. The vault holds a copy; status says when it is out of date.
 
   rclone:
     title: rclone remote "myremote" (SFTP server)
     access: key
-    external: ~/.config/rclone/rclone.conf
+    file: rclone.conf
+    format: rclone
+    sources: [~/.config/rclone/rclone.conf]
+    env_path: RCLONE_CONFIG
     filenames: [rclone.conf]
     docs: https://rclone.org/sftp/
     use:
@@ -225,20 +246,22 @@ services:
       - 'Copy files: rclone copy myremote:<folder> <local folder>'
     data: [files on the SFTP server]
     notes:
-      - rclone maintains this file, so it stays in the home folder.
+      - rclone keeps using its own file. The vault holds a copy; status says when it is out of date.
       - RESource google_drive.py needs a Google Drive remote; this file defines only an SFTP one.
 
   ssh:
     title: SSH key of this computer
     access: key
-    external: ~/.ssh/id_rsa
+    file: id_rsa
+    format: pem
+    sources: [~/.ssh/id_rsa]
     filenames: [id_rsa]
     docs: https://www.openssh.com/manual.html
     use:
       - 'ssh and git over SSH use it by default.'
     data: [remote logins; not a data source]
     notes:
-      - It identifies this computer, so it stays in ~/.ssh. Create a new key on each computer.
+      - ssh keeps using ~/.ssh/id_rsa. The vault holds a copy as a backup; prefer a new key on each new computer.
 
   # --- open services: no key needed ---------------------------------------------
   gwa:

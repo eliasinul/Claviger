@@ -28,6 +28,9 @@ def test_identify(thing, name):
     ("keymap", "Default_user: B\napi_keys: {A: a, B: b}", ["b", "a"]),
     ("cdsrc", "url: https://x\nkey: k", ["k"]),
     ("licence", "TYPE=A\nKEY=k1\nCKEY=k2", ["k1", "k2"]),
+    ("giturl", "https://me:tok@github.com", ["tok"]),
+    ("rclone", "[r]\nuser = u\npass = p", ["p"]),
+    ("people", "A: a\nB: b", ["a", "b"]),
     ("jsonkey", '{"private_key": "pem"}', ["pem"]),
 ])
 def test_formats(tmp_path, fmt, text, expected):
