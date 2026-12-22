@@ -31,10 +31,14 @@ Energy models take data from many services, and most of those services want a ke
 | Keys on GitHub | Git ignores `keys/`, and a check refuses commits to this repo that contain a key. `leaks` looks for keys in your other projects. |
 | New computer | `lock` encrypts all keys into one file, `vault.gpg`. `unlock` brings them back. |
 
-## Works with your tools, in any repo
+## Lightweight, and made for your tools
 
-Claviger is designed to fit seamlessly into the tools developers already use. It handles API keys
-centrally, and it does not depend on a specific repo or fork:
+Claviger is very lightweight: one Python script and one small package, PyYAML. There is no server, no
+background program and no account beyond GitHub.
+
+It is purpose-built to integrate with the tools developers already use: git, the terminal, Python,
+environment variables and Codespaces. It handles API keys centrally, and it does not depend on a
+specific repo or fork:
 
 - **Any repo, clone or fork.** The keys live outside your projects. A new fork links to the same
   vault, so there is no key to copy and nothing to change when you switch.
@@ -57,6 +61,16 @@ flowchart LR
 
 The files in `keys/` are plain text, private to your user account. Only `vault.gpg` is encrypted.
 
+## Similar tools
+
+Other good tools store or share secrets: [pass and gopass](https://github.com/gopasspw/gopass),
+[SOPS](https://github.com/getsops/sops), [fnox](https://github.com/jdx/fnox),
+[1Password CLI](https://developer.1password.com/docs/cli/), [Doppler](https://www.doppler.com/) and
+[Infisical](https://infisical.com/). Many of them do more, especially for teams.
+
+Claviger stays small, and adds a guide to what each key opens and which projects use it.
+[Similar tools](Similar-tools.md) compares them and says when to choose another one.
+
 ## Start here
 
 1. [Install](Install.md), or use [GitHub Codespaces](Codespaces.md) with nothing to install.
@@ -70,7 +84,6 @@ The files in `keys/` are plain text, private to your user account. Only `vault.g
 - [Commands](Commands.md)
 - [If something goes wrong](Troubleshooting.md)
 - [Add a service](Add-a-service.md)
-- [Similar tools](Similar-tools.md), and when to use one of them instead
 - [Guide to every service](../GUIDE.md): its key, how to use it and what data it gives
 
 ## Words used here

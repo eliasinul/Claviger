@@ -9,7 +9,7 @@
 Claviger keeps every key in one private folder, tells you what each one opens, hands it to the
 projects that need it, and makes an encrypted backup.
 
-It is designed to work seamlessly with the tools developers already use: git, the terminal, Python,
+It is very lightweight, one script and one small package, and purpose-built to integrate with the tools developers already use: git, the terminal, Python,
 environment variables and Codespaces. API keys are handled centrally and are not tied to any
 repo: every project, clone or fork can use the same vault.
 

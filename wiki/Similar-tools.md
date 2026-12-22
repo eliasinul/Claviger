@@ -14,8 +14,10 @@ Claviger is not the first tool to store keys. These are well-known alternatives,
 ## What Claviger adds
 
 It is also a guide to data services. For each one it records what data the key opens, how to use it
-and which projects need it, and `scan` finds the services a project uses. It is small, needs no
-account beyond GitHub, and handles the key files that energy modelling projects already read.
+and which projects need it, and `scan` finds the services a project uses.
+
+It is very lightweight: one Python script and one package, with no server and no account beyond
+GitHub. It is purpose-built to integrate with developers' everyday tools, and it handles the key files that energy modelling projects already read.
 
 ## When to use something else
 
