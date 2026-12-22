@@ -4,6 +4,15 @@
 
 <p align="center"><em>Latin: key-bearer.</em> One place for your API keys and solver licences.</p>
 
+## Why I created this tool
+
+I build energy system models, and each project needs data from several services. My API keys ended
+up scattered: the CODERS key alone sat in three projects, and others were in my home folder. Each
+new project or fork meant finding the right key, copying it again and remembering how to use it.
+
+I wanted one place that holds my keys, tells me what each one is for, and works with any project
+without changing it. So I made Claviger.
+
 ## The problem
 
 Energy models take data from many services, and most of those services want a key. Over time:
@@ -61,6 +70,7 @@ The files in `keys/` are plain text, private to your user account. Only `vault.g
 - [Commands](Commands.md)
 - [If something goes wrong](Troubleshooting.md)
 - [Add a service](Add-a-service.md)
+- [Similar tools](Similar-tools.md), and when to use one of them instead
 - [Guide to every service](../GUIDE.md): its key, how to use it and what data it gives
 
 ## Words used here

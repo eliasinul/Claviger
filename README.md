@@ -40,3 +40,8 @@ After changing a key, run `./claviger.py lock` and push `vault.gpg`.
 [create your own `vault.gpg`](wiki/Codespaces.md#create-your-own-vault) from your own keys.
 
 Something wrong: [see the fixes](wiki/Troubleshooting.md).
+
+## More
+
+[Why I created it](wiki/README.md#why-i-created-this-tool) · [Similar tools](wiki/Similar-tools.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
+[Changelog](CHANGELOG.md) · [MIT licence](LICENSE)

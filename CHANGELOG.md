@@ -1,0 +1,13 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- The vault: `collect`, `status`, `link`, `run`, `lock`, `unlock` and `load()` for Python.
+- The service registry and its guide: `list`, `guide`, `identify`, `scan` and `book`.
+- Leak checks: `leaks`, and a pre-commit check that refuses commits containing a key.
+- A Codespaces setup, a wiki and a logo.
+- MIT licence, contributing and security notes, and automatic tests on GitHub.
