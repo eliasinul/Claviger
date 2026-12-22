@@ -71,9 +71,15 @@ This asks for a passphrase and makes `vault.gpg`. Copy that file to
 
 ## 5. Use the keys in your project
 
-Choose the way that fits each program. You do not need all three.
+> **🔀 These are three alternatives. You do not need all three.** Choose the one that fits each program:
+>
+> | Alternative | Choose it when your program | Use |
+> |---|---|---|
+> | **1** | is your own Python code | `claviger_key` |
+> | **2** | reads an environment variable | `run` |
+> | **3** | reads a key file | `link` |
 
-### In your own Python code
+### Alternative 1: in your own Python code
 
 Add the packages to your project, for example with `uv add pyyaml requests`. Then:
 
@@ -91,7 +97,7 @@ response.raise_for_status()
 print(len(response.json()), "generators")
 ```
 
-### In a program that reads an environment variable
+### Alternative 2: in a program that reads an environment variable
 
 Your script, `my-energy-study/weather.py`, reads the variable:
 
@@ -110,7 +116,7 @@ Start it through el_claviger, from the `Claviger` folder:
 Only that program receives the key. `run` works for `edh`, `cds`, `gurobi` and `rclone`, not for
 `coders`.
 
-### In a project that reads a key file
+### Alternative 3: in a project that reads a key file
 
 RESource and PyPSA_BC work this way: they look for the key in `credentials/`. The project must be a
 git repo that ignores that folder, or `link` stops.
