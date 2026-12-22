@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">Claviger logo: a key whose ring is the letter C</title>
+  <rect width="256" height="256" rx="56" fill="#17324d"/>
+  <g fill="none" stroke="#f5b83d" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M127.1 95.1 A46 46 0 1 0 127.1 160.9"/>
+    <path d="M94 128 H214 V158 M178 128 V152"/>
+  </g>
+</svg>
