@@ -4,7 +4,7 @@
 
 <p align="center"><em>Latin: key-bearer.</em> One place for my API keys and solver licences.</p>
 
-<p align="center"><a href="wiki/README.md"><strong>Read the wiki</strong></a> · <a href="GUIDE.md">Guide to every service</a></p>
+<p align="center"><a href="https://github.com/eliasinul/Claviger/wiki"><strong>Read the wiki</strong></a> · <a href="GUIDE.md">Guide to every service</a></p>
 
 Claviger keeps every key in one private folder, tells you what each one opens, hands it to the
 projects that need it, and makes an encrypted backup.
@@ -16,7 +16,7 @@ repo: every project, clone or fork can use the same vault.
 ## Quick start
 
 You need `git`, `gpg` and [`uv`](https://docs.astral.sh/uv/) on Linux, macOS or WSL
-([how to install them](wiki/Install.md)).
+([how to install them](https://github.com/eliasinul/Claviger/wiki/Install)).
 
 ```bash
 git clone https://github.com/eliasinul/Claviger.git
@@ -36,12 +36,12 @@ Then use a key:
 
 After changing a key, run `./claviger.py lock` and push `vault.gpg`.
 
-**Nothing to install?** [Use GitHub Codespaces](wiki/Codespaces.md) to open your vault in the browser, or to
-[create your own `vault.gpg`](wiki/Codespaces.md#create-your-own-vault) from your own keys.
+**Nothing to install?** [Use GitHub Codespaces](https://github.com/eliasinul/Claviger/wiki/Codespaces) to open your vault in the browser, or to
+[create your own `vault.gpg`](https://github.com/eliasinul/Claviger/wiki/Codespaces#create-your-own-vault) from your own keys.
 
-Something wrong: [see the fixes](wiki/Troubleshooting.md).
+Something wrong: [see the fixes](https://github.com/eliasinul/Claviger/wiki/Troubleshooting).
 
 ## More
 
-[Why I created it](wiki/README.md#why-i-created-this-tool) · [Similar tools](wiki/Similar-tools.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
+[Why I created it](https://github.com/eliasinul/Claviger/wiki#why-i-created-this-tool) · [Similar tools](https://github.com/eliasinul/Claviger/wiki/Similar-tools) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
 [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)

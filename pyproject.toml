@@ -12,7 +12,7 @@ dependencies = ["pyyaml>=6"]
 
 [project.urls]
 Repository = "https://github.com/eliasinul/Claviger"
-Documentation = "https://github.com/eliasinul/Claviger/blob/main/wiki/README.md"
+Documentation = "https://github.com/eliasinul/Claviger/wiki"
 
 [project.scripts]
 claviger = "claviger:main"
