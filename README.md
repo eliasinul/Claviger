@@ -20,6 +20,11 @@ Systems modelling), ERA5 weather data (ECMWF Reanalysis, version 5) and CLC (COR
 private storage.
 [See the full names and the rules](https://github.com/eliasinul/Claviger/wiki#services-and-their-full-names).
 
+> [!TIP]
+> **You can add your own services.** Claviger comes with 35, and you can extend it with any data source
+> or API you use. Add a few lines to `registry.yaml`; no code is needed.
+> [See how to add your own](https://github.com/eliasinul/Claviger/wiki/Add-a-service).
+
 ## Quick start
 
 You need `git`, `gpg` and [`uv`](https://docs.astral.sh/uv/) on Linux, macOS or WSL
@@ -52,12 +57,15 @@ storage. [How to keep and move your vault](https://github.com/eliasinul/Claviger
 
 Something wrong: [see the fixes](https://github.com/eliasinul/Claviger/wiki/Troubleshooting).
 
-**Use other data?** [Add your own data sources](https://github.com/eliasinul/Claviger/wiki/Add-a-service) to the registry, no code needed.
-
 ## More
 
 [Why I created it](https://github.com/eliasinul/Claviger/wiki#why-i-created-this-tool) · [Similar tools](https://github.com/eliasinul/Claviger/wiki/Similar-tools) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
 [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
+
+## Acknowledgements
+
+[Claude Code](https://claude.com/claude-code), Anthropic's coding assistant, helped with the scripting,
+the tests and bringing the repo to a standard layout.
 
 ---
 
