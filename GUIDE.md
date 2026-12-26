@@ -30,7 +30,7 @@ Written by `./el_claviger.py book` from `registry.yaml`. Edit that file, not thi
 | [dataverse](#dataverse) | none needed | cropping intensity at 30 m for 2016-2018; tiles N30E080 and N30E090 |
 | [worldbank](#worldbank) | none needed | inputs retrieved by the pypsa-eur workflow |
 | [eurostat](#eurostat) | none needed | household energy use; nrg_d_hhq |
-| [zenodo](#zenodo) | none needed | archived datasets retrieved by the pypsa-eur workflow |
+| [zenodo](#zenodo) | `keys/zenodo_api.yaml` | archived datasets retrieved by the pypsa-eur workflow; my own dataset and code deposits |
 | [openalex](#openalex) | none needed | literature search records |
 | [gadm](#gadm) | none needed | country, province and district boundaries |
 | [gsa](#gsa) | none needed | solar resource and photovoltaic output maps by country |
@@ -491,13 +491,28 @@ Eurostat. Documentation: <https://ec.europa.eu/eurostat>
 
 Zenodo. Documentation: <https://developers.zenodo.org/>
 
+Get or replace the key: <https://zenodo.org/account/settings/applications/tokens/new/>
+
+Key is sent as: header Authorization: Bearer `<key>`
+
+**How to use**
+
+- Upload: ./el_claviger.py run zenodo -- python my_upload.py, which reads the ZENODO_TOKEN variable.
+- Create a draft, upload files to its bucket link, check it on the website, then publish there.
+
 **Data used**
 
 - archived datasets retrieved by the pypsa-eur workflow
+- my own dataset and code deposits
 
 **Used by**
 
 - WB-OEMC: models/pypsa-eur/scripts/_helpers.py
+
+**Notes**
+
+- Downloading public records needs no key; the key is for uploads and drafts.
+- Published files cannot be changed; a correction needs a new version with its own DOI.
 
 ## openalex
 

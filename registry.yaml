@@ -356,11 +356,24 @@ services:
     used_by: {WB-OEMC: models/pypsa-eur/scripts/retrieve_eurostat_household_data.py}
   zenodo:
     title: Zenodo
-    access: open
+    access: key
+    file: zenodo_api.yaml
+    format: bare
+    deploy: credentials/zenodo_api.yaml
+    env: ZENODO_TOKEN
     hosts: [zenodo.org]
+    filenames: [zenodo_api.yaml]
+    how_sent: "header Authorization: Bearer <key>"
+    get_key: https://zenodo.org/account/settings/applications/tokens/new/
     docs: https://developers.zenodo.org/
-    data: [archived datasets retrieved by the pypsa-eur workflow]
+    use:
+      - 'Upload: ./el_claviger.py run zenodo -- python my_upload.py, which reads the ZENODO_TOKEN variable.'
+      - 'Create a draft, upload files to its bucket link, check it on the website, then publish there.'
+    data: [archived datasets retrieved by the pypsa-eur workflow, my own dataset and code deposits]
     used_by: {WB-OEMC: models/pypsa-eur/scripts/_helpers.py}
+    notes:
+      - Downloading public records needs no key; the key is for uploads and drafts.
+      - Published files cannot be changed; a correction needs a new version with its own DOI.
   openalex:
     title: OpenAlex
     access: open
